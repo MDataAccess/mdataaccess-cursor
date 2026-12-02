@@ -30,6 +30,8 @@ This repository contains the lightweight Cursor Marketplace connector for MDataA
 
 `read_webpage` gives your agent the paid API request to make. Cursor can discover the tool, but connecting the MCP server does not authorize payment or return the purchased webpage text.
 
+**Already using AgentCash?** Open [MDataAccess on x402scan](https://www.x402scan.com/server/6e305b3a-0cfc-4e2f-aa3b-4ec3bf17b654) to browse all seven routes and start from its **Try with AgentCash** option. Check the intended route and its current payment terms before authorizing any call.
+
 ### 1. Check the endpoint without spending
 
 Run this in a terminal (`curl.exe` instead of `curl` in Windows PowerShell):
