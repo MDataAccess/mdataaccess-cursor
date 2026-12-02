@@ -8,6 +8,10 @@ Connect Cursor to **MDataAccess**, a hosted MCP server for business, people, com
 
 Transport: **Streamable HTTP**
 
+This endpoint is not Cursor-specific. In any client supporting remote Streamable HTTP MCP servers, add the endpoint above as a remote server. The client must separately support x402 to make a paid API request.
+
+**Before buying:** see our [buyer trust guide](TRUST.md) and [machine-readable trust summary](trust.json) for sources, verification steps, and limits.
+
 ## Capabilities
 
 - Read public web content
@@ -56,4 +60,5 @@ API reference: [OpenAPI schema](https://api.mdataaccess.com/openapi.json).
 ## Links
 
 - Website: https://mdataaccess.com
+- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.MDataAccess%2FMDataAccess/versions/latest) (`io.github.MDataAccess/MDataAccess`)
 - MCP endpoint: https://api.mdataaccess.com/mcp/
