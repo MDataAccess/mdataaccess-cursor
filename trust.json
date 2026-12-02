@@ -1,0 +1,45 @@
+{
+  "format": "MDataAccess trust disclosure",
+  "version": "1.0",
+  "reviewed_on": "2026-12-02",
+  "mcp_endpoint": "https://api.mdataaccess.com/mcp/",
+  "openapi": "https://api.mdataaccess.com/openapi.json",
+  "trust_guide": "https://github.com/MDataAccess/mdataaccess-cursor/blob/main/TRUST.md",
+  "operations": {
+    "read": {
+      "source_type": "direct_public_html",
+      "verification": "source_reported",
+      "independently_fact_checked": false,
+      "provenance_fields": [
+        "source_url",
+        "retrieved_at",
+        "source_type",
+        "verification",
+        "independently_fact_checked",
+        "content_sha256",
+        "content_is_untrusted"
+      ],
+      "integrity": {
+        "algorithm": "SHA-256",
+        "input": "UTF-8 bytes of results[0].text",
+        "proves_source_truth": false
+      }
+    },
+    "enrichment_and_search": {
+      "upstream_provider": "People Data Labs",
+      "independent_verification_claimed": false
+    }
+  },
+  "evidence": {
+    "scope": "first_party_offline_extraction_only",
+    "official_page_snapshots": 3,
+    "selected_facts_checked": 7,
+    "selected_facts_preserved": 7,
+    "controlled_cases": 8,
+    "controlled_cases_with_expected_text": 7,
+    "known_limitations": [
+      "legacy_encoding_declared_only_in_html_can_corrupt_text"
+    ],
+    "paid_path_tested_in_benchmark": false
+  }
+}
