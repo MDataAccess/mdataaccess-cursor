@@ -22,6 +22,37 @@ Transport: **Streamable HTTP**
 
 This repository contains the lightweight Cursor Marketplace connector for MDataAccess. The MDataAccess service itself remains hosted separately.
 
+## Make your first `/read` request
+
+`read_webpage` gives your agent the paid API request to make. Cursor can discover the tool, but connecting the MCP server does not authorize payment or return the purchased webpage text.
+
+### 1. Check the endpoint without spending
+
+Run this in a terminal (`curl.exe` instead of `curl` in Windows PowerShell):
+
+```sh
+curl -i --get "https://api.mdataaccess.com/read" --data-urlencode "url=https://example.com/"
+```
+
+An HTTP `402 Payment Required` with a `PAYMENT-REQUIRED` header means the endpoint is reachable. This request has no wallet or payment signature and does not buy any data. The x402 v2 header describes the current terms. `/read` was verified to quote `2000` USDC base units ($0.002) on Base mainnet (`eip155:8453`). Always check the live terms before approving a payment.
+
+### 2. Authorize one request in your x402 client
+
+Use an [x402-compatible client](https://github.com/x402-foundation/x402) with an authorized Base mainnet USDC wallet. Configure it to pay only the intended MDataAccess `/read` request and to reject anything above your approved limit. Do not paste wallet keys into Cursor, chat, or MCP settings.
+
+### 3. Confirm you received the data you paid for
+
+A successful paid request should return HTTP `200`, a `PAYMENT-RESPONSE` settlement header, and JSON with `results` and `trust`. Check `trust.source_url` for the final page and `trust.retrieved_at` for when it was fetched. The hash covers the returned text; it does not fact-check the source.
+
+| What you see | What it means |
+| --- | --- |
+| MCP tool output only | You have the request details, not the purchased data. |
+| `402` with no payment submitted | The endpoint is reachable; no purchase was made. |
+| Another `402` after you authorized payment | Inspect the client error and the payment terms before retrying. |
+| A timeout after submitting payment | Check settlement before retrying so you do not pay twice. |
+
+API reference: [OpenAPI schema](https://api.mdataaccess.com/openapi.json).
+
 ## Links
 
 - Website: https://mdataaccess.com
