@@ -1,0 +1,200 @@
+{
+  "original": {
+    "totals": {
+      "evidence": {
+        "missed": 6,
+        "correct_citation": 2,
+        "correct_abstention": 4
+      },
+      "browser": {
+        "missed": 3,
+        "correct_citation": 5,
+        "correct_abstention": 3,
+        "false_citation": 1
+      }
+    },
+    "median_selector_ms": {
+      "evidence": 0.6504,
+      "browser": 0.8732
+    },
+    "snapshots_sha256": {
+      "ecb": "3c9b763d1b20359564651d66d2b8f20322adddaf3c2a9b00e182d40822cfa718",
+      "fed": "e347a3c5819332606186e76e80949ba404edd0e75fdabc82ae006c190393369a",
+      "snb": "38301a2afa2cb7c0dba994388897edc72ab1807918c8f12b1658020dcbd53915",
+      "boj": "78947418b84041478adf63947ba0a6d97ffd6c68f013520ac591cc2a5a4957ec"
+    },
+    "cases": [
+      {
+        "id": "R01",
+        "auto_anchor": "key ecb",
+        "evidence": "missed",
+        "browser": "missed"
+      },
+      {
+        "id": "R02",
+        "auto_anchor": "deposit facility",
+        "evidence": "correct_citation",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R03",
+        "auto_anchor": "key ecb",
+        "evidence": "missed",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R04",
+        "auto_anchor": "euro dollar exchange",
+        "evidence": "correct_abstention",
+        "browser": "correct_abstention"
+      },
+      {
+        "id": "R05",
+        "auto_anchor": "sight deposits above",
+        "evidence": "missed",
+        "browser": "missed"
+      },
+      {
+        "id": "R06",
+        "auto_anchor": "snb policy",
+        "evidence": "missed",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R07",
+        "auto_anchor": "us federal funds",
+        "evidence": "correct_abstention",
+        "browser": "correct_abstention"
+      },
+      {
+        "id": "R08",
+        "auto_anchor": "unsecured overnight interbank",
+        "evidence": "missed",
+        "browser": "missed"
+      },
+      {
+        "id": "R09",
+        "auto_anchor": "uncollateralized overnight call",
+        "evidence": "missed",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R10",
+        "auto_anchor": "deposit facility",
+        "evidence": "correct_abstention",
+        "browser": "correct_abstention"
+      },
+      {
+        "id": "R11",
+        "auto_anchor": "reserve balances",
+        "evidence": "correct_citation",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R12",
+        "auto_anchor": "federal reserve s digital",
+        "evidence": "correct_abstention",
+        "browser": "false_citation"
+      }
+    ]
+  },
+  "revised": {
+    "totals": {
+      "evidence": {
+        "correct_citation": 4,
+        "missed": 4,
+        "correct_abstention": 4
+      },
+      "browser": {
+        "missed": 3,
+        "correct_citation": 5,
+        "correct_abstention": 3,
+        "false_citation": 1
+      }
+    },
+    "median_selector_ms": {
+      "evidence": 0.7113,
+      "browser": 0.7801
+    },
+    "snapshots_sha256": {
+      "ecb": "3c9b763d1b20359564651d66d2b8f20322adddaf3c2a9b00e182d40822cfa718",
+      "fed": "e347a3c5819332606186e76e80949ba404edd0e75fdabc82ae006c190393369a",
+      "snb": "38301a2afa2cb7c0dba994388897edc72ab1807918c8f12b1658020dcbd53915",
+      "boj": "78947418b84041478adf63947ba0a6d97ffd6c68f013520ac591cc2a5a4957ec"
+    },
+    "cases": [
+      {
+        "id": "R01",
+        "auto_anchor": "(inferred)",
+        "evidence": "correct_citation",
+        "browser": "missed"
+      },
+      {
+        "id": "R02",
+        "auto_anchor": "(inferred)",
+        "evidence": "correct_citation",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R03",
+        "auto_anchor": "(inferred)",
+        "evidence": "missed",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R04",
+        "auto_anchor": "(inferred)",
+        "evidence": "correct_abstention",
+        "browser": "correct_abstention"
+      },
+      {
+        "id": "R05",
+        "auto_anchor": "(inferred)",
+        "evidence": "correct_citation",
+        "browser": "missed"
+      },
+      {
+        "id": "R06",
+        "auto_anchor": "(inferred)",
+        "evidence": "missed",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R07",
+        "auto_anchor": "(inferred)",
+        "evidence": "correct_abstention",
+        "browser": "correct_abstention"
+      },
+      {
+        "id": "R08",
+        "auto_anchor": "(inferred)",
+        "evidence": "missed",
+        "browser": "missed"
+      },
+      {
+        "id": "R09",
+        "auto_anchor": "(inferred)",
+        "evidence": "missed",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R10",
+        "auto_anchor": "(inferred)",
+        "evidence": "correct_abstention",
+        "browser": "correct_abstention"
+      },
+      {
+        "id": "R11",
+        "auto_anchor": "(inferred)",
+        "evidence": "correct_citation",
+        "browser": "correct_citation"
+      },
+      {
+        "id": "R12",
+        "auto_anchor": "(inferred)",
+        "evidence": "correct_abstention",
+        "browser": "false_citation"
+      }
+    ]
+  }
+}
