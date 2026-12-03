@@ -12,6 +12,20 @@ npx skills add MDataAccess/mdataaccess-cursor --skill mdataaccess-web-research
 
 Use `npx.cmd` on Windows PowerShell. Select your agent when prompted. You can also copy the `skills/mdataaccess-web-research` folder into your host's project skills directory. Start with the [wallet-free quickstart](https://mdataaccess.com/agents).
 
+### OpenClaw: install directly from this repository
+
+Review the [MDataAccess skill](skills/mdataaccess-web-research/SKILL.md), then clone this repository and use OpenClaw's native folder installer. From a folder outside any existing clone:
+
+```sh
+git clone https://github.com/MDataAccess/mdataaccess-cursor.git
+openclaw skills install ./mdataaccess-cursor/skills/mdataaccess-web-research
+openclaw skills check
+```
+
+The installer needs the directory that directly contains `SKILL.md`, not the repository root. It installs into the active workspace; if you manage multiple OpenClaw agents, add `--agent <id>` to both OpenClaw commands to target the intended workspace. No ClawHub listing or wallet is needed to install it. Tested with OpenClaw 2026.12.2. If the installer reports that the local Gateway could not refresh, the skill files may still be installed: verify with `openclaw skills check` once your normal Gateway is available. Keep existing installer security policies in place. See the [OpenClaw skills CLI reference](https://docs.openclaw.ai/cli/skills).
+
+Once the skill is visible, try this first: **Use MDataAccess to preview a quote for reading a public official release. Do not submit payment.** The result should be a quote, not paid page text. A purchase is a separate step in the buyer's authorized x402 client.
+
 ## Find and read public sources
 
 Use **MDataAccess web search** when an AI agent needs to find URLs for a question, then use **webpage reading** when it needs the text from a specific URL. They're separate requests:
