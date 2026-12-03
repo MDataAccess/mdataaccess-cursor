@@ -11,11 +11,12 @@ const item = (id, isoDate = '2025-10-29T10:00:00Z') => ({ json: {
   title: id, isoDate, link: 'https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.' + id + '.en.html',
 } });
 const latest = item('pr2', '2025-10-30T10:00:00Z');
-function choose(items, state, mode = 'production') {
-  return select({ all: () => items }, { mode }, () => state, () => {});
+function choose(items, state, mode = 'production', scheduled = mode === 'production') {
+  return select({ all: () => items }, { mode }, () => state, name => { assert.equal(name, 'Every six hours'); return { isExecuted: scheduled }; });
 }
-function finish(json, selected, state, mode = 'production') {
+function finish(json, selected, state, mode = 'production', scheduled = mode === 'production') {
   return report({ first: () => ({ json }) }, { mode }, () => state, name => {
+    if (name === 'Every six hours') return { isExecuted: scheduled };
     assert.equal(name, 'Select new ECB release');
     return { first: () => selected };
   });
@@ -69,4 +70,11 @@ test('manual preview never changes the production state', () => {
 test('normalizes the official feed double slash variant', () => {
   const mixed = { json: { ...latest.json, link: latest.json.link.replace('.eu/press', '.eu//press') } };
   assert.equal(choose([mixed], {}, 'test')[0].json.sourceUrl, latest.json.link);
+});
+
+test('a CLI manual trigger previews even when n8n classifies mode as production', () => {
+  const state = {};
+  const [s] = choose([latest], state, 'production', false);
+  assert.equal(finish({ statusCode: 402, headers: { 'payment-required': 'fixture' } }, s, state, 'production', false)[0].json.status, 'unpaid_quote_only');
+  assert.deepEqual(state, {});
 });
