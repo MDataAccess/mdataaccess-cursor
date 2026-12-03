@@ -28,6 +28,18 @@
     "enrichment_and_search": {
       "upstream_provider": "People Data Labs",
       "independent_verification_claimed": false
+    },
+    "web_search": {
+      "endpoint": "https://api.mdataaccess.com/search",
+      "upstream_provider": "Mojeek",
+      "beta": true,
+      "result_fields": [
+        "url",
+        "title"
+      ],
+      "retrieved_at_meaning": "time of search, not page publication",
+      "independently_fact_checked": false,
+      "content_is_untrusted": true
     }
   },
   "evidence": {
