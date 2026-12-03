@@ -72,6 +72,10 @@ A successful paid request should return HTTP `200`, a `PAYMENT-RESPONSE` settlem
 
 API reference: [OpenAPI schema](https://api.mdataaccess.com/openapi.json).
 
+## Run a recurring workflow
+
+[Watch company announcements](examples/announcement-watch.md): preview new Apple Newsroom posts for free, then opt into one capped `/read` request per day to get source-linked text for your agent.
+
 ## Links
 
 - Website: https://mdataaccess.com
