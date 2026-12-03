@@ -118,8 +118,11 @@ def check_offer(url):
         raise ValueError("Expected exactly one payment offer")
     offer = offers[0]
     if (offer.get("scheme"), offer.get("network"), str(offer.get("asset", "")).lower(),
-            str(offer.get("amount"))) != ("exact", "eip155:8453", USDC, "2000"):
-        raise ValueError("Expected exactly $0.002 in native Base USDC")
+            str(offer.get("amount"))) not in {
+                ("exact", "eip155:8453", USDC, "1900"),
+                ("exact", "eip155:8453", USDC, "2000"),
+            }:
+        raise ValueError("Expected a $0.0019 or $0.002 quote in native Base USDC")
 
 
 def buy(url):
