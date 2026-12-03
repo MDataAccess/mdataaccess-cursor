@@ -2,6 +2,16 @@
 
 Connect Cursor to **MDataAccess**, a hosted MCP server for business, people, company, lead, and web intelligence.
 
+## Install the web research skill
+
+For compatible [Agent Skills](https://agentskills.io/specification) hosts, review [the skill](skills/mdataaccess-web-research/SKILL.md) before adding it to your project. It does not install a wallet, run scripts, or authorize payments.
+
+```sh
+npx skills add MDataAccess/mdataaccess-cursor --skill mdataaccess-web-research
+```
+
+Use `npx.cmd` on Windows PowerShell. Select your agent when prompted. You can also copy the `skills/mdataaccess-web-research` folder into your host's project skills directory. Start with the [wallet-free quickstart](https://mdataaccess.com/agents).
+
 ## Find and read public sources
 
 Use **MDataAccess web search** when an AI agent needs to find URLs for a question, then use **webpage reading** when it needs the text from a specific URL. They're separate requests:
