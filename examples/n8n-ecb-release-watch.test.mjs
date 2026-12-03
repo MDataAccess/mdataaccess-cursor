@@ -65,3 +65,8 @@ test('manual preview never changes the production state', () => {
   finish({ statusCode: 402, headers: { 'payment-required': 'fixture' } }, selected, state, 'test');
   assert.deepEqual(state, {});
 });
+
+test('normalizes the official feed double slash variant', () => {
+  const mixed = { json: { ...latest.json, link: latest.json.link.replace('.eu/press', '.eu//press') } };
+  assert.equal(choose([mixed], {}, 'test')[0].json.sourceUrl, latest.json.link);
+});
