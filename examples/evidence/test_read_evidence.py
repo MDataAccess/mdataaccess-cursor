@@ -99,5 +99,55 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(r["citation"]["quote"], actual)
 
 
+    def _boj_statement(self, body, path="state_2026/k260319a.htm"):
+        result = snapshot(body)
+        u = "https://www.boj.or.jp/en/mopo/mpmdeci/" + path
+        result["trust"]["source_url"] = result["results"][0]["url"] = u
+        return result
+
+    def test_separates_adopted_rate_from_dissent_even_when_both_say_will(self):
+        official = "The Bank will encourage the uncollateralized overnight call rate to remain at around 0.75 percent."
+        intro = "The Policy Board of the Bank of Japan decided to set the following guideline for money market operations:\n"
+        page = intro + official + "\n[Note 1]\nVoting for the action: majority.\n" + official.replace("0.75", "1.0")
+        response = self._boj_statement(page)
+        candidate = select_question_evidence(response, "What was the unsecured overnight interbank rate target?")
+        q = candidate["citation"]
+        self.assertEqual(q["role"], "adopted_guidance")
+        self.assertEqual(page[q["start"]:q["end"]], official)
+        self.assertEqual(q["quote_sha256"], hashlib.sha256(official.encode()).hexdigest())
+        dissent = select_question_evidence(response, "What uncollateralized overnight call rate did the dissent propose?")
+        self.assertIsNone(dissent["citation"])
+
+    def test_no_fallthrough_to_proposal_without_adopted_sentence(self):
+        page = ("The Policy Board of the Bank of Japan decided to set the following guideline for money market operations:\n"
+                "[Note]\nVoting for the action: majority.\n"
+                "The Bank will encourage the uncollateralized overnight call rate to remain at around 1.0 percent.")
+        q = select_question_evidence(self._boj_statement(page), "What was the uncollateralized overnight call rate?")
+        self.assertIsNone(q["citation"])
+        self.assertEqual(q["reason"], "adopted_guidance_not_unique")
+
+    def test_missing_vote_boundary_abstains(self):
+        page = ("The Policy Board of the Bank of Japan decided to set the following guideline for money market operations:\n"
+                "The Bank will encourage the uncollateralized overnight call rate to remain at around 0.75 percent.")
+        q = select_question_evidence(self._boj_statement(page), "What was the uncollateralized overnight call rate?")
+        self.assertEqual(q["reason"], "vote_note_boundary_missing")
+
+    def test_two_unqualified_directives_in_adopted_section_abstain(self):
+        page = ("The Policy Board of the Bank of Japan decided to set the following guideline for money market operations:\n"
+                "The Bank will encourage the uncollateralized overnight call rate to remain at around 0.75 percent.\n"
+                "The Bank will encourage the uncollateralized overnight call rate to remain at around 1.0 percent.\n"
+                "Voting for the action: majority.")
+        q = select_question_evidence(self._boj_statement(page), "What was the uncollateralized overnight call rate?")
+        self.assertIsNone(q["citation"])
+
+    def test_boj_rule_does_not_claim_other_url_types_are_adopted(self):
+        page = ("The Policy Board of the Bank of Japan decided to set the following guideline for money market operations:\n"
+                "The Bank will encourage the uncollateralized overnight call rate to remain at around 0.75 percent.\n"
+                "Voting for the action: majority.")
+        q = select_question_evidence(self._boj_statement(page, "minutes.htm"),
+                                     "What was the uncollateralized overnight call rate?")
+        self.assertNotEqual((q["citation"] or {}).get("role"), "adopted_guidance")
+
+
 if __name__ == "__main__":
     unittest.main()

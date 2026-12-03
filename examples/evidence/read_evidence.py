@@ -144,14 +144,82 @@ def _literal_anchor(question):
     return " ".join(max(groups, key=len)[:4])
 
 
+_BOJ_STATEMENT_PATH = re.compile(r"/en/mopo/mpmdeci/state_20\d{2}/k\d{6}a\.htm")
+_BOJ_DECIDED = re.compile(
+    r"\bthe\s+Policy\s+Board\s+of\s+the\s+Bank\s+of\s+Japan\s+decided\b"
+    r"[^.!?:]{0,250}\bguideline\s+for\s+money\s+market\s+operations\b[^.!?:]{0,100}:",
+    re.I,
+)
+_BOJ_VOTE_NOTE = re.compile(r"\bVoting\s+for\s+the\s+(?:action|decision)\s*:", re.I)
+_BOJ_ADOPTED_RATE = re.compile(
+    r"(?m)^The\s+Bank\s+will\s+encourage\s+the\s+uncollateralized\s+overnight\s+call\s+rate"
+    r"\s+to\s+remain\s+at\s+around\s+\d+(?:\.\d+)?\s*(?:percent|%)\.", re.I
+)
+_BOJ_TARGET = re.compile(
+    r"\b(?:uncollateralized overnight call rate|uncollateralized interbank overnight|"
+    r"unsecured overnight interbank|uncollateralized overnight interbank)\b"
+)
+_NON_ADOPTED_QUESTION = re.compile(
+    r"\b(?:dissent\w*|reject\w*|alternat\w*|propos\w*|defeat\w*|hypothetic\w*|"
+    r"forecast\w*|rais\w*|cut\w*|previous\w*|prior|compare|difference)\b"
+)
+
+
+def _boj_adopted_evidence(text, url, retrieved, sha, question, normalized_question):
+    result = {
+        "question": question.strip(),
+        "source_url": url,
+        "retrieved_at": retrieved,
+        "content_sha256": sha,
+        "independently_fact_checked": False,
+        "content_is_untrusted": True,
+        "citation": None,
+        "status": "no_supported_passage",
+    }
+    if _NON_ADOPTED_QUESTION.search(normalized_question):
+        return {**result, "reason": "question_outside_adopted_guidance_scope"}
+
+    starts = list(_BOJ_DECIDED.finditer(text))
+    if len(starts) != 1:
+        return {**result, "reason": "adopted_section_not_identified"}
+    start = starts[0].end()
+    note = _BOJ_VOTE_NOTE.search(text, start)
+    if not note:
+        return {**result, "reason": "vote_note_boundary_missing"}
+    # The official adopted sentence immediately follows the decision marker.
+    # A limited window cannot fall through to a later proposal or a second section.
+    end = min(note.start(), start + 420)
+    found = list(_BOJ_ADOPTED_RATE.finditer(text, start, end))
+    if len(found) != 1:
+        return {**result, "reason": "adopted_guidance_not_unique"}
+    hit = found[0]
+    quote = text[hit.start():hit.end()]
+    return {
+        **result,
+        "status": "candidate_found",
+        "citation": {
+            "quote": quote,
+            "start": hit.start(),
+            "end": hit.end(),
+            "offset_unit": "unicode_code_points_in_extracted_text",
+            "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest(),
+            "role": "adopted_guidance",
+        },
+    }
+
+
 def select_question_evidence(response, question, shape=None):
     """Infer conservative literal anchors for a small set of known release questions."""
     if not isinstance(question, str) or not 1 <= len(question.strip()) <= 500:
         raise ValueError("Provide a question of 1–500 characters")
-    _, url, _, _ = _snapshot(response)
-    host = urlsplit(url).hostname
+    page, url, retrieved, sha = _snapshot(response)
+    parsed = urlsplit(url)
+    host = parsed.hostname
     text = " ".join(re.findall(r"\w+", question.casefold()))
     shape = shape or ("timing" if text.startswith(("when ", "on what date ")) else "rate")
+    if (shape == "rate" and parsed.scheme == "https" and host == "www.boj.or.jp"
+            and _BOJ_STATEMENT_PATH.fullmatch(parsed.path) and _BOJ_TARGET.search(text)):
+        return _boj_adopted_evidence(page, url, retrieved, sha, question, text)
     context = None
     anchors = [_literal_anchor(question)]
     effective = shape == "timing" and re.search(r"\b(?:take effect|effective|apply|applies)\b", text)
