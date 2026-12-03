@@ -80,7 +80,9 @@ class WatchTests(unittest.TestCase):
             return HTTPError(url, 402, "Payment Required", h, None)
         with patch.object(watch, "get", side_effect=challenge("2000", url.replace("%2F", "%2f"))):
             watch.check_offer(url)
-        for amount, resource in [("3000", url), ("2000", url + "&url=wrong")]:
+        with patch.object(watch, "get", side_effect=challenge("1900", url)):
+            watch.check_offer(url)
+        for amount, resource in [("0", url), ("2001", url), ("3000", url), ("2000", url + "&url=wrong")]:
             with patch.object(watch, "get", side_effect=challenge(amount, resource)):
                 with self.assertRaises(ValueError):
                     watch.check_offer(url)
