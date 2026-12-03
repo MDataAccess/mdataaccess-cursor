@@ -30,6 +30,10 @@ Once the skill is visible, try this first: **Use MDataAccess to preview a quote 
 
 Import the [n8n ECB release watcher](examples/n8n-ecb-release-watch.md) to preview an unpaid read quote when a new official press release appears. The template starts inactive and cannot spend from a wallet.
 
+## Preview verifiable source citations
+
+Try the [offline read evidence preview](examples/evidence/README.md) to extract a verbatim citation candidate from a saved read response, with offsets and source provenance. A fictional fixture is included for a wallet-free trial.
+
 ## Find and read public sources
 
 Use **MDataAccess web search** when an AI agent needs to find URLs for a question, then use **webpage reading** when it needs the text from a specific URL. They're separate requests:
