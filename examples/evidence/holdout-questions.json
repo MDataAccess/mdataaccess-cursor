@@ -1,0 +1,111 @@
+{
+  "sources": {
+    "fed": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm",
+    "fednote": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a1.htm",
+    "ecb": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250605~3b5f67d007.en.html",
+    "boj": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k251219a.htm",
+    "snb": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20250619_2"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "source": "fed",
+      "question": "What was the target range for the federal funds rate?"
+    },
+    {
+      "id": "C02",
+      "source": "fed",
+      "question": "What was the size of the federal funds rate cut?"
+    },
+    {
+      "id": "C03",
+      "source": "fed",
+      "question": "What was the size of the ECB deposit facility rate cut?"
+    },
+    {
+      "id": "C04",
+      "source": "fednote",
+      "question": "What was the interest rate paid on reserve balances?"
+    },
+    {
+      "id": "C05",
+      "source": "fednote",
+      "question": "What was the primary credit rate?"
+    },
+    {
+      "id": "C06",
+      "source": "fednote",
+      "question": "When did the primary credit rate take effect?"
+    },
+    {
+      "id": "C07",
+      "source": "fednote",
+      "question": "When did the Fed announce a digital dollar public pilot?"
+    },
+    {
+      "id": "C08",
+      "source": "ecb",
+      "question": "What was the deposit facility rate?"
+    },
+    {
+      "id": "C09",
+      "source": "ecb",
+      "question": "What was the main refinancing operations rate?"
+    },
+    {
+      "id": "C10",
+      "source": "ecb",
+      "question": "When did the revised key ECB interest rates take effect?"
+    },
+    {
+      "id": "C11",
+      "source": "ecb",
+      "question": "What was the projected headline inflation for 2026?"
+    },
+    {
+      "id": "C12",
+      "source": "ecb",
+      "question": "What was the euro-dollar exchange rate target?"
+    },
+    {
+      "id": "C13",
+      "source": "boj",
+      "question": "What was the uncollateralized overnight call rate?"
+    },
+    {
+      "id": "C14",
+      "source": "boj",
+      "question": "What was the complementary deposit facility rate?"
+    },
+    {
+      "id": "C15",
+      "source": "boj",
+      "question": "What was the basic loan rate?"
+    },
+    {
+      "id": "C16",
+      "source": "boj",
+      "question": "What was the uncollateralized interbank overnight target?"
+    },
+    {
+      "id": "C17",
+      "source": "snb",
+      "question": "What was the SNB policy rate after the cut?"
+    },
+    {
+      "id": "C18",
+      "source": "snb",
+      "question": "What was the discount for sight deposits above the threshold?"
+    },
+    {
+      "id": "C19",
+      "source": "snb",
+      "question": "When did the new policy rate take effect?"
+    },
+    {
+      "id": "C20",
+      "source": "snb",
+      "question": "What was the Federal Reserve's target range for the federal funds rate?"
+    }
+  ]
+}

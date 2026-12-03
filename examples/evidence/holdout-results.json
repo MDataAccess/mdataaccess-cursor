@@ -1,0 +1,147 @@
+{
+  "totals": {
+    "evidence": {
+      "correct_citation": 11,
+      "correct_abstention": 4,
+      "missed": 5
+    },
+    "browser": {
+      "correct_citation": 13,
+      "correct_abstention": 4,
+      "missed": 3
+    }
+  },
+  "median_selector_ms": {
+    "evidence": 0.8137,
+    "browser": 0.8438
+  },
+  "snapshots_sha256": {
+    "fed": "e4d73319f51ef492cfa921dba307bd9c461b02af9b39abbee96a635be2cdaff9",
+    "fednote": "1d8cc15cbbbfffff51dd9f6bfef1cb7363cc814290154bd8887dabb06e00ad7e",
+    "ecb": "a40afb0ab3ce5f48886602e159b8c41f7d0dc2c39d31ae96a2ec0c517cfc0816",
+    "boj": "c2919ea70749595db70751db0051556b2f2d67e81c49395f3cb78d37079888de",
+    "snb": "ba77230ca096f4a9e60e6d870ffc5b598de869b312aef798c0faca0c91a3daab"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "auto_anchor": "federal funds",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C02",
+      "auto_anchor": "federal funds",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C03",
+      "auto_anchor": "ecb deposit facility",
+      "evidence": "correct_abstention",
+      "browser": "correct_abstention"
+    },
+    {
+      "id": "C04",
+      "auto_anchor": "reserve balances",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C05",
+      "auto_anchor": "primary credit",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C06",
+      "auto_anchor": "primary credit",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C07",
+      "auto_anchor": "digital dollar public pilot",
+      "evidence": "correct_abstention",
+      "browser": "correct_abstention"
+    },
+    {
+      "id": "C08",
+      "auto_anchor": "deposit facility",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C09",
+      "auto_anchor": "main refinancing operations",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C10",
+      "auto_anchor": "key ecb",
+      "evidence": "missed",
+      "browser": "missed"
+    },
+    {
+      "id": "C11",
+      "auto_anchor": "headline inflation",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C12",
+      "auto_anchor": "euro dollar exchange",
+      "evidence": "correct_abstention",
+      "browser": "correct_abstention"
+    },
+    {
+      "id": "C13",
+      "auto_anchor": "uncollateralized overnight call",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C14",
+      "auto_anchor": "complementary deposit facility",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C15",
+      "auto_anchor": "basic loan",
+      "evidence": "correct_citation",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C16",
+      "auto_anchor": "uncollateralized interbank overnight",
+      "evidence": "missed",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C17",
+      "auto_anchor": "snb policy",
+      "evidence": "missed",
+      "browser": "correct_citation"
+    },
+    {
+      "id": "C18",
+      "auto_anchor": "sight deposits above",
+      "evidence": "missed",
+      "browser": "missed"
+    },
+    {
+      "id": "C19",
+      "auto_anchor": "policy",
+      "evidence": "missed",
+      "browser": "missed"
+    },
+    {
+      "id": "C20",
+      "auto_anchor": "federal reserve s",
+      "evidence": "correct_abstention",
+      "browser": "correct_abstention"
+    }
+  ]
+}

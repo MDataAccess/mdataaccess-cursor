@@ -1,0 +1,73 @@
+{
+  "C01": [
+    "target range",
+    "3-1/2",
+    "3-3/4"
+  ],
+  "C02": [
+    "1/4 percentage point",
+    "target range"
+  ],
+  "C03": null,
+  "C04": [
+    "reserve balances",
+    "3.65 percent"
+  ],
+  "C05": [
+    "primary credit rate",
+    "3.75 percent"
+  ],
+  "C06": [
+    "primary credit rate",
+    "december 11, 2025"
+  ],
+  "C07": null,
+  "C08": [
+    "deposit facility",
+    "2.00%"
+  ],
+  "C09": [
+    "main refinancing operations",
+    "2.15%"
+  ],
+  "C10": [
+    "with effect from",
+    "11 june 2025"
+  ],
+  "C11": [
+    "headline inflation",
+    "1.6%",
+    "2026"
+  ],
+  "C12": null,
+  "C13": [
+    "uncollateralized overnight call rate",
+    "0.75 percent"
+  ],
+  "C14": [
+    "complementary deposit facility",
+    "0.75 percent"
+  ],
+  "C15": [
+    "basic loan rate",
+    "1.0 percent"
+  ],
+  "C16": [
+    "uncollateralized overnight call rate",
+    "0.75 percent"
+  ],
+  "C17": [
+    "snb policy rate",
+    "0%",
+    "lower"
+  ],
+  "C18": [
+    "discount for sight deposits",
+    "0.25 percentage points"
+  ],
+  "C19": [
+    "policy rate",
+    "20 june 2025"
+  ],
+  "C20": null
+}

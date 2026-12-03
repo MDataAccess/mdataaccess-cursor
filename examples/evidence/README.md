@@ -41,3 +41,5 @@ The replay takes locally saved HTML named `ecb-policy.html`, `ecb-pilot.html`, `
 python examples/evidence/read_evidence_benchmark.py /path/to/snapshots
 python -m unittest discover -s examples/evidence -p "test_*.py"
 ```
+
+See the [20-question held-out follow-up](HOLDOUT.md). The browser-text baseline found two more citations than the evidence preview, so the recommendation is to keep this preview offline.
