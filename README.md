@@ -107,6 +107,8 @@ API reference: [OpenAPI schema](https://api.mdataaccess.com/openapi.json).
 
 ## Run a recurring workflow
 
+[Pilot: monitor and cite an official release](examples/official-source-read-pilot.md): use a free ECB index, then approve one capped `/read` only when an article is worth processing.
+
 [Watch company announcements](examples/announcement-watch.md): preview new Apple Newsroom posts for free, then opt into one capped `/read` request per day to get source-linked text for your agent.
 
 ## Links
