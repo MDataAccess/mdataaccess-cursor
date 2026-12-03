@@ -1,0 +1,70 @@
+{
+  "sources": {
+    "ecb": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html",
+    "fed": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a1.htm",
+    "snb": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20250925",
+    "boj": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/k260123a.htm"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "source": "ecb",
+      "question": "When did the new key ECB interest rates take effect?"
+    },
+    {
+      "id": "R02",
+      "source": "ecb",
+      "question": "What was the deposit facility rate after the cut?"
+    },
+    {
+      "id": "R03",
+      "source": "ecb",
+      "question": "What was the size of the key ECB interest rates cut?"
+    },
+    {
+      "id": "R04",
+      "source": "ecb",
+      "question": "What was the euro-dollar exchange rate target?"
+    },
+    {
+      "id": "R05",
+      "source": "snb",
+      "question": "What was the discount for sight deposits above the threshold?"
+    },
+    {
+      "id": "R06",
+      "source": "snb",
+      "question": "What was the SNB policy rate in this decision?"
+    },
+    {
+      "id": "R07",
+      "source": "snb",
+      "question": "What was the US federal funds rate target range?"
+    },
+    {
+      "id": "R08",
+      "source": "boj",
+      "question": "What was the unsecured overnight interbank rate target?"
+    },
+    {
+      "id": "R09",
+      "source": "boj",
+      "question": "What was the uncollateralized overnight call rate target?"
+    },
+    {
+      "id": "R10",
+      "source": "boj",
+      "question": "What was the deposit facility rate of the ECB?"
+    },
+    {
+      "id": "R11",
+      "source": "fed",
+      "question": "When did the rate paid on reserve balances take effect?"
+    },
+    {
+      "id": "R12",
+      "source": "fed",
+      "question": "When did the Federal Reserve's digital dollar pilot take effect?"
+    }
+  ]
+}
