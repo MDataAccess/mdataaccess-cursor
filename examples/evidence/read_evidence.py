@@ -208,6 +208,55 @@ def _boj_adopted_evidence(text, url, retrieved, sha, question, normalized_questi
     }
 
 
+_FOMC_STATEMENT_PATH = re.compile(r"/newsevents/pressreleases/monetary20\d{6}a\.htm")
+_FOMC_TARGET_QUESTION = re.compile(
+    r"(?:what (?:is|was) the (?:(?:adopted|new) )?target range for the federal funds rate|"
+    r"what federal funds rate target range did the (?:fed|fomc|committee) (?:set|adopt|announce)|"
+    r"where did the fed (?:keep|set) its policy rate band|what policy rate band did the fed set)"
+)
+_FOMC_VALUE = r"\d+(?:/\d+|[.\-‑]\d+(?:/\d+)?|\s+\d+/\d+)?"
+_FOMC_DECISION = re.compile(
+    r"\bthe\s+committee\s+decided\s+to\s+(?:maintain|keep|raise|lower)\s+the\s+target"
+    r"\s+range\s+for\s+the\s+federal\s+funds\s+rate"
+    rf"\s+(?:at|(?:(?:by\s+{_FOMC_VALUE}\s+percentage\s+points?)\s+)?to)"
+    rf"\s+{_FOMC_VALUE}\s+to\s+{_FOMC_VALUE}\s+percent(?=[,.]|\s|$)",
+    re.I,
+)
+
+
+def _fomc_target_evidence(page, url, retrieved, sha, question, normalized, shape):
+    result = {
+        "question": question.strip(), "source_url": url, "retrieved_at": retrieved,
+        "content_sha256": sha, "independently_fact_checked": False, "content_is_untrusted": True,
+        "citation": None, "status": "no_supported_passage",
+    }
+    if shape != "rate" or not _FOMC_TARGET_QUESTION.fullmatch(normalized):
+        return {**result, "reason": "question_outside_fomc_target_scope"}
+    found = list(_FOMC_DECISION.finditer(page))
+    if len(found) != 1:
+        return {**result, "reason": "fomc_decision_not_unique"}
+    h = found[0]
+    # Reject mentions embedded in other clauses, such as accounts of a prior decision.
+    line_start = page.rfind("\n", 0, h.start()) + 1
+    prefix = page[line_start:h.start()].strip().casefold()
+    if prefix not in (
+        "", "in support of its goals,",
+        "in support of its goals and in light of the shift in the balance of risks,",
+    ):
+        return {**result, "reason": "fomc_decision_boundary_not_identified"}
+    quote = h.group()
+    return {
+        **result,
+        "status": "candidate_found",
+        "citation": {
+            "quote": quote, "start": h.start(), "end": h.end(),
+            "offset_unit": "unicode_code_points_in_extracted_text",
+            "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest(),
+            "role": "adopted_target_range",
+        },
+    }
+
+
 def select_question_evidence(response, question, shape=None):
     """Infer conservative literal anchors for a small set of known release questions."""
     if not isinstance(question, str) or not 1 <= len(question.strip()) <= 500:
@@ -217,6 +266,9 @@ def select_question_evidence(response, question, shape=None):
     host = parsed.hostname
     text = " ".join(re.findall(r"\w+", question.casefold()))
     shape = shape or ("timing" if text.startswith(("when ", "on what date ")) else "rate")
+    if (parsed.scheme == "https" and host == "www.federalreserve.gov"
+            and _FOMC_STATEMENT_PATH.fullmatch(parsed.path)):
+        return _fomc_target_evidence(page, url, retrieved, sha, question, text, shape)
     if (shape == "rate" and parsed.scheme == "https" and host == "www.boj.or.jp"
             and _BOJ_STATEMENT_PATH.fullmatch(parsed.path) and _BOJ_TARGET.search(text)):
         return _boj_adopted_evidence(page, url, retrieved, sha, question, text)
