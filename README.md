@@ -2,6 +2,25 @@
 
 Connect Cursor to **MDataAccess**, a hosted MCP server for business, people, company, lead, and web intelligence.
 
+## Find and read public sources
+
+Use **MDataAccess web search** when an AI agent needs to find URLs for a question, then use **webpage reading** when it needs the text from a specific URL. They're separate requests:
+
+| Agent task | Endpoint | What comes back | Price per call* |
+| --- | --- | --- | --- |
+| Find the official release for an ECB rate decision, or discover public sources for a research question | [GET /search](https://api.mdataaccess.com/docs) (beta, direct API) | Ranked public URLs and page titles, not full text or fact-checked answers | $0.009 |
+| Read a known public URL and keep a source trail | [GET /read](https://api.mdataaccess.com/docs) | Readable page text with source URL and retrieval time | $0.0019 |
+
+*Check the current quote before authorizing either call. Both accept x402 v2 with native USDC on Base mainnet. `/search` is currently a direct API route, not an MCP tool. Review search results for relevance and prefer the original publisher for citations.
+
+### Check the search quote without a wallet
+
+```sh
+curl -i --get "https://api.mdataaccess.com/search" --data-urlencode "q=European Central Bank key interest rates" --data-urlencode "limit=5"
+```
+
+Use `curl.exe` in Windows PowerShell. The unsigned request returns HTTP `402` with the `PAYMENT-REQUIRED` header; it does not buy results. See the [live OpenAPI schema](https://api.mdataaccess.com/openapi.json) for inputs and the response format, or [find the route on x402scan](https://www.x402scan.com/server/6e305b3a-0cfc-4e2f-aa3b-4ec3bf17b654) if your agent uses AgentCash.
+
 ## MCP endpoint
 
 `https://api.mdataaccess.com/mcp/`
@@ -12,7 +31,7 @@ This endpoint is not Cursor-specific. In any client supporting remote Streamable
 
 **Before buying:** see our [buyer trust guide](TRUST.md) and [machine-readable trust summary](trust.json) for sources, verification steps, and limits.
 
-## Capabilities
+## MCP capabilities
 
 - Read public web content
 - Enrich companies
@@ -30,7 +49,7 @@ This repository contains the lightweight Cursor Marketplace connector for MDataA
 
 `read_webpage` gives your agent the paid API request to make. Cursor can discover the tool, but connecting the MCP server does not authorize payment or return the purchased webpage text.
 
-**Already using AgentCash?** Open [MDataAccess on x402scan](https://www.x402scan.com/server/6e305b3a-0cfc-4e2f-aa3b-4ec3bf17b654) to browse all seven routes and start from its **Try with AgentCash** option. Check the intended route and its current payment terms before authorizing any call.
+**Already using AgentCash?** Open [MDataAccess on x402scan](https://www.x402scan.com/server/6e305b3a-0cfc-4e2f-aa3b-4ec3bf17b654) to browse the available routes and start from its **Try with AgentCash** option. Check the intended route and its current payment terms before authorizing any call.
 
 ### 1. Check the endpoint without spending
 
