@@ -46,6 +46,19 @@ An HTTP `402 Payment Required` with a `PAYMENT-REQUIRED` header means the endpoi
 
 Use an [x402-compatible client](https://github.com/x402-foundation/x402) with an authorized Base mainnet USDC wallet. Configure it to pay only the intended MDataAccess `/read` request and to reject anything above your approved limit. Do not paste wallet keys into Cursor, chat, or MCP settings.
 
+**AgentCash CLI (optional):** With [AgentCash](https://github.com/Merit-Systems/agentcash-skills) already set up and funded on Base, you can inspect the inputs without paying:
+
+```sh
+npx agentcash@0.17.1 check https://api.mdataaccess.com/read --method GET
+```
+
+Only run the next command if you've authorized one paid call. It selects x402 on Base and caps this request at **$0.002**. If the live quote is higher, stop and review it instead of raising the cap automatically.
+
+```sh
+npx agentcash@0.17.1 fetch "https://api.mdataaccess.com/read?url=https%3A%2F%2Fexample.com%2F" --payment-protocol x402 --payment-network base --max-amount 0.002
+```
+
+
 ### 3. Confirm you received the data you paid for
 
 A successful paid request should return HTTP `200`, a `PAYMENT-RESPONSE` settlement header, and JSON with `results` and `trust`. Check `trust.source_url` for the final page and `trust.retrieved_at` for when it was fetched. The hash covers the returned text; it does not fact-check the source.
