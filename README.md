@@ -26,6 +26,10 @@ The installer needs the directory that directly contains `SKILL.md`, not the rep
 
 Once the skill is visible, try this first: **Use MDataAccess to preview a quote for reading a public official release. Do not submit payment.** The result should be a quote, not paid page text. A purchase is a separate step in the buyer's authorized x402 client.
 
+## Run a recurring research workflow
+
+Import the [n8n ECB release watcher](examples/n8n-ecb-release-watch.md) to preview an unpaid read quote when a new official press release appears. The template starts inactive and cannot spend from a wallet.
+
 ## Find and read public sources
 
 Use **MDataAccess web search** when an AI agent needs to find URLs for a question, then use **webpage reading** when it needs the text from a specific URL. They're separate requests:
