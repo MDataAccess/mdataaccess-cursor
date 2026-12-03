@@ -45,3 +45,5 @@ python -m unittest discover -s examples/evidence -p "test_*.py"
 See the [20-question held-out follow-up](HOLDOUT.md). The browser-text baseline found two more citations than the evidence preview, so the recommendation is to keep this preview offline.
 
 See the [recall revision follow-up](REVISION.md) for a fresh-source comparison. The revision remains offline.
+
+For the official BOJ overnight-rate decision format, see [how the selector distinguishes adopted guidance from dissent](BOJ-ADOPTED.md).
