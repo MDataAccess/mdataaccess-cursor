@@ -2,7 +2,7 @@ from copy import deepcopy
 import hashlib
 import unittest
 
-from read_evidence import select_evidence
+from read_evidence import select_evidence, select_question_evidence
 
 
 def snapshot(text):
@@ -62,6 +62,41 @@ class EvidenceTests(unittest.TestCase):
         text = "The deposit facility rate is 2.00%."
         result = select_evidence(snapshot(text), "What was the rate?", ["deposit(.+)facility"], "rate")
         self.assertIsNone(result["citation"])
+
+
+    def test_day_first_effective_date(self):
+        text = "The deposit facility rate takes effect on 12 March 2025."
+        result = select_evidence(snapshot(text), "When?", ["deposit facility"], "timing")
+        self.assertEqual(result["citation"]["quote"], text)
+
+    def test_percentage_point_discount_is_supported(self):
+        text = "The discount above the threshold remains 0.25 percentage points."
+        result = select_evidence(snapshot(text), "How big was the discount?", ["discount"], "rate")
+        self.assertEqual(result["citation"]["quote"], text)
+
+    def test_boj_alias_does_not_apply_to_unrelated_issuer(self):
+        text = "The uncollateralized overnight call rate is 0.75 percent."
+        question = "What was the unsecured overnight interbank rate target?"
+        not_boj = select_question_evidence(snapshot(text), question)
+        self.assertIsNone(not_boj["citation"])
+        b = snapshot(text)
+        u = "https://www.boj.or.jp/example"
+        b["results"][0]["url"] = b["trust"]["source_url"] = u
+        self.assertEqual(select_question_evidence(b, question)["citation"]["quote"], text)
+
+    def test_no_two_rates_when_using_boj_alias(self):
+        text = "The uncollateralized overnight call rate was 0.50 percent. The uncollateralized overnight call rate is 0.75 percent."
+        b = snapshot(text)
+        b["results"][0]["url"] = b["trust"]["source_url"] = "https://www.boj.or.jp/example"
+        r = select_question_evidence(b, "What was the unsecured overnight interbank rate target?")
+        self.assertEqual(r["reason"], "multiple_candidates")
+
+    def test_snb_change_context_ignores_forecast_reference(self):
+        actual = "The bank is lowering the SNB policy rate to 0.25%."
+        b = snapshot(actual + " The forecast assumes an SNB policy rate of 1.00%.")
+        b["results"][0]["url"] = b["trust"]["source_url"] = "https://www.snb.ch/example"
+        r = select_question_evidence(b, "What was the SNB policy rate after the cut?")
+        self.assertEqual(r["citation"]["quote"], actual)
 
 
 if __name__ == "__main__":

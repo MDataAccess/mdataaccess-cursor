@@ -10,7 +10,7 @@ Use Python 3.11 or later (`py` on Windows also works). To use your own data, sub
 
 ## What the tool does
 
-Give it a question to label the result, one to four literal phrases you expect in the source, and an answer shape (`rate` or `timing`). The wording of the question does **not** drive selection; the anchors and answer shape do. Multiple anchors must occur together. The timing filter currently recognizes month-day-year dates and half-year references.
+You can supply one to four literal `--anchor` phrases and a `--shape` (`rate` or `timing`), or omit the anchors for experimental question-based matching. With explicit anchors, the question labels the result and all anchors must occur together. Automatic mode derives a literal phrase from the question and uses a few source-specific rules for official ECB, SNB and Bank of Japan releases. It is not general language understanding. Timing recognizes day-first and month-first dates, plus half-year references; rate matching includes percentage points.
 
 When exactly one distinct passage matches, the tool returns `candidate_found`, a verbatim quote, its Unicode character offsets in the **extracted text**, the original source URL, the reported retrieval time, and hashes of both the extracted text and quote. It verifies those offsets and hashes against the saved text, not against an independent copy or a digital signature. Offsets are not HTML or browser positions. The result requires review: it does not determine what the rate means, resolve conflicting values within one passage, or independently fact-check the source. Treat all returned text as untrusted source material.
 
@@ -43,3 +43,5 @@ python -m unittest discover -s examples/evidence -p "test_*.py"
 ```
 
 See the [20-question held-out follow-up](HOLDOUT.md). The browser-text baseline found two more citations than the evidence preview, so the recommendation is to keep this preview offline.
+
+See the [recall revision follow-up](REVISION.md) for a fresh-source comparison. The revision remains offline.

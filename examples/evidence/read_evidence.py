@@ -10,14 +10,24 @@ from urllib.parse import urlsplit
 _MAX_TEXT = 2_000_000
 _MAX_PASSAGE = 650
 _SEPARATOR = re.compile(r"(?<=[.!?])\s+|\n\s*\n")
+_MONTH = (
+    r"january|february|march|april|may|june|july|august|september|october|november|december"
+)
 _SHAPES = {
-    "rate": re.compile(r"\d\s*(?:%|percent\b|basis points?\b)", re.I),
+    "rate": re.compile(r"\d\s*(?:%|percentage\s+points?\b|percent\b|basis\s+points?\b)", re.I),
     "timing": re.compile(
-        r"\b(?:first|second)\s+half\s+of\s+20\d\d\b|"
-        r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)"
-        r"\s+\d{1,2}(?:,\s*|\s+)20\d\d\b", re.I
+        rf"\b(?:first|second)\s+half\s+of\s+20\d\d\b|"
+        rf"\b(?:{_MONTH})\s+\d{{1,2}}(?:,\s*|\s+)20\d\d\b|"
+        rf"\b(?:[1-9]|[12]\d|3[01])\s+(?:{_MONTH})\s+20\d\d\b", re.I
     ),
 }
+_EFFECTIVE = re.compile(r"\b(?:effective|with effect from|applies from|takes? effect)\b", re.I)
+_CHANGE = re.compile(
+    r"\b(?:is (?:lowering|raising)|decided to (?:lower|raise|increase|decrease)|"
+    r"will be (?:lowered|raised|decreased|increased))\b", re.I
+)
+_STOP = frozenset(("what was were is when did does the a an for of to on in after before at by its as new "
+                   "revised reported projected take effect target cut rate interest size paid level").split())
 
 
 def _snapshot(response):
@@ -67,10 +77,13 @@ def _passages(text):
                 i += len(line)
 
 
-def select_evidence(response, question, anchors, shape):
+def select_evidence(response, question, anchors, shape, *, context=None):
     """Return one verbatim candidate or abstain; do not infer a claim or fetch a URL."""
     if not isinstance(question, str) or not 1 <= len(question.strip()) <= 500:
         raise ValueError("Provide a question of 1–500 characters")
+    if context not in (None, "effective", "decision_change"):
+        raise ValueError("Unknown evidence context")
+    context_pattern = {"effective": _EFFECTIVE, "decision_change": _CHANGE}.get(context)
     if shape not in _SHAPES:
         raise ValueError("Expected answer shape: rate or timing")
     if not isinstance(anchors, (list, tuple)) or not 1 <= len(anchors) <= 4:
@@ -97,7 +110,8 @@ def select_evidence(response, question, anchors, shape):
         passage = raw.strip()
         if not 10 <= len(passage) <= _MAX_PASSAGE:
             continue
-        if all(pattern.search(passage) for pattern in patterns) and _SHAPES[shape].search(passage):
+        if (all(pattern.search(passage) for pattern in patterns) and _SHAPES[shape].search(passage)
+                and (context_pattern is None or context_pattern.search(passage))):
             start += len(raw) - len(raw.lstrip())
             key = " ".join(passage.casefold().split())
             matches.setdefault(key, (start, passage))
@@ -119,18 +133,74 @@ def select_evidence(response, question, anchors, shape):
     }
 
 
+def _literal_anchor(question):
+    groups = [[]]
+    for word in re.findall(r"\w+", question.casefold()):
+        if word in _STOP:
+            if groups[-1]:
+                groups.append([])
+        else:
+            groups[-1].append(word)
+    return " ".join(max(groups, key=len)[:4])
+
+
+def select_question_evidence(response, question, shape=None):
+    """Infer conservative literal anchors for a small set of known release questions."""
+    if not isinstance(question, str) or not 1 <= len(question.strip()) <= 500:
+        raise ValueError("Provide a question of 1–500 characters")
+    _, url, _, _ = _snapshot(response)
+    host = urlsplit(url).hostname
+    text = " ".join(re.findall(r"\w+", question.casefold()))
+    shape = shape or ("timing" if text.startswith(("when ", "on what date ")) else "rate")
+    context = None
+    anchors = [_literal_anchor(question)]
+    effective = shape == "timing" and re.search(r"\b(?:take effect|effective|apply|applies)\b", text)
+    if host == "www.boj.or.jp" and shape == "rate" and re.search(
+        r"\b(?:uncollateralized interbank overnight|unsecured overnight interbank|"
+        r"uncollateralized overnight interbank)\b", text
+    ):
+        anchors = ["uncollateralized overnight call rate"]
+    elif host == "www.ecb.europa.eu" and effective and re.search(
+        r"\b(?:key ecb interest rates|key interest rates|key ecb rates)\b", text
+    ):
+        anchors = ["deposit facility", "main refinancing operations", "marginal lending facility"]
+        context = "effective"
+    elif host == "www.snb.ch":
+        if effective and "policy rate" in text:
+            anchors = ["policy rate"]
+            context = "effective"
+        elif shape == "rate" and "policy rate" in text and re.search(
+            r"\b(?:after the cut|after the increase|after the hike|new policy rate)\b", text
+        ):
+            anchors = ["snb policy rate"]
+            context = "decision_change"
+    if not anchors[0]:
+        _, source, retrieved, sha = _snapshot(response)
+        return {
+            "question": question.strip(), "source_url": source, "retrieved_at": retrieved,
+            "content_sha256": sha, "citation": None, "status": "no_supported_passage",
+            "reason": "no_safe_anchor", "independently_fact_checked": False, "content_is_untrusted": True,
+        }
+    return select_evidence(response, question, anchors, shape, context=context)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("read_response", type=Path)
     parser.add_argument("--question", required=True)
-    parser.add_argument("--anchor", action="append", required=True, help="Literal phrase; repeat for AND matching.")
-    parser.add_argument("--shape", choices=_SHAPES, required=True)
+    parser.add_argument("--anchor", action="append", help="Literal phrase; repeat for AND matching. Omit for inferred anchors.")
+    parser.add_argument("--shape", choices=_SHAPES)
     args = parser.parse_args()
     try:
         if args.read_response.stat().st_size > 12_000_000:
             raise ValueError("Input file exceeds 12 MB")
         response = json.loads(args.read_response.read_text(encoding="utf-8"))
-        result = select_evidence(response, args.question, args.anchor, args.shape)
+        if args.anchor:
+            if not args.shape:
+                raise ValueError('Explicit anchors require --shape')
+            result = select_evidence(response, args.question, args.anchor, args.shape)
+        else:
+            result = select_question_evidence(response, args.question, args.shape)
     except (OSError, ValueError, TypeError) as err:
         parser.exit(2, f"Evidence preview: {err}\n")
     print(json.dumps(result, ensure_ascii=True, indent=2))
