@@ -149,5 +149,48 @@ class EvidenceTests(unittest.TestCase):
         self.assertNotEqual((q["citation"] or {}).get("role"), "adopted_guidance")
 
 
+class FomcEvidenceTests(unittest.TestCase):
+    QUESTION = "What federal funds rate target range did the FOMC announce?"
+    DECISION = "The Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 4‑1/4 to 4‑1/2 percent"
+
+    def payload(self, text, path="monetary20241218a.htm"):
+        s = snapshot(text)
+        s["results"][0]["url"] = s["trust"]["source_url"] = (
+            "https://www.federalreserve.gov/newsevents/pressreleases/" + path
+        )
+        return s
+
+    def test_returns_decision_not_dissenter_or_inflation_goal(self):
+        text = "Inflation goal is 2 percent.\n" + self.DECISION + (
+            ".\nA dissenter preferred to leave the range at 4‑1/2 to 4‑3/4 percent."
+        )
+        r = select_question_evidence(self.payload(text), self.QUESTION)
+        c = r["citation"]
+        self.assertEqual(c["quote"], self.DECISION)
+        self.assertEqual(c["role"], "adopted_target_range")
+        self.assertEqual(text[c["start"]:c["end"]], self.DECISION)
+        self.assertEqual(c["quote_sha256"], hashlib.sha256(self.DECISION.encode()).hexdigest())
+
+    def test_wont_answer_about_previous_range(self):
+        r = select_question_evidence(self.payload(self.DECISION),
+            "What was the target range for the federal funds rate before the decision?")
+        self.assertIsNone(r["citation"])
+
+    def test_conflicting_decisions_abstain(self):
+        r = select_question_evidence(self.payload(
+            self.DECISION + ".\n" + self.DECISION.replace("4‑1/2 percent", "5 percent")
+        ), self.QUESTION)
+        self.assertEqual(r["reason"], "fomc_decision_not_unique")
+
+    def test_report_of_past_decision_abstains(self):
+        past = "Last month, " + self.DECISION[0].lower() + self.DECISION[1:]
+        r = select_question_evidence(self.payload(past), self.QUESTION)
+        self.assertEqual(r["reason"], "fomc_decision_boundary_not_identified")
+
+    def test_wrong_document_does_not_get_fomc_role(self):
+        r = select_question_evidence(self.payload(self.DECISION, "other.htm"), self.QUESTION)
+        self.assertNotEqual((r["citation"] or {}).get("role"), "adopted_target_range")
+
+
 if __name__ == "__main__":
     unittest.main()
