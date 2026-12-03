@@ -4,6 +4,8 @@
 
 ## 1. Preview the task for free
 
+For an RSS-capable agent, the [official ECB press feed](https://www.ecb.europa.eu/rss/press.html) is a free machine-readable input. Filter for English monetary policy decision releases on the ECB domain; the feed also contains speeches and interviews, and older releases may fall out of it.
+
 Open the [ECB monetary policy decisions index](https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html). For the first run, use the [October 29, 2026 release](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html) as a fixed, historical example. The task is to report the decision date, say whether rates changed, and cite the sentence in the official release that supports the answer. The example is not a claim about today's rates.
 
 Request a quote without a wallet:
