@@ -40,7 +40,7 @@ Run this in a terminal (`curl.exe` instead of `curl` in Windows PowerShell):
 curl -i --get "https://api.mdataaccess.com/read" --data-urlencode "url=https://example.com/"
 ```
 
-An HTTP `402 Payment Required` with a `PAYMENT-REQUIRED` header means the endpoint is reachable. This request has no wallet or payment signature and does not buy any data. The x402 v2 header describes the current terms. `/read` was verified to quote `2000` USDC base units ($0.002) on Base mainnet (`eip155:8453`). Always check the live terms before approving a payment.
+An HTTP `402 Payment Required` with a `PAYMENT-REQUIRED` header means the endpoint is reachable. This request has no wallet or payment signature and does not buy any data. The x402 v2 header describes the current terms. `/read` uses native USDC on Base mainnet (`eip155:8453`). Check the amount in the live header; for example, `1900` USDC base units means $0.0019.
 
 ### 2. Authorize one request in your x402 client
 
