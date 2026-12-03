@@ -1,0 +1,87 @@
+[
+  [
+    "ecb-policy",
+    "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+    "What rate did the ECB give for its deposit facility?",
+    [
+      "deposit facility",
+      "marginal lending facility"
+    ],
+    "rate",
+    "2.50%"
+  ],
+  [
+    "ecb-pilot",
+    "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+    "When is the ECB pilot involving Eurosystem staff planned to start?",
+    [
+      "pilot",
+      "Eurosystem staff"
+    ],
+    "timing",
+    "second half of 2027"
+  ],
+  [
+    "fed",
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm",
+    "What target range for the federal funds rate did the FOMC maintain?",
+    [
+      "federal funds rate",
+      "target range"
+    ],
+    "rate",
+    "4-1/4 to 4-1/2 percent"
+  ],
+  [
+    "boj",
+    "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250124a.htm",
+    "What level did the Bank of Japan target for the uncollateralized overnight call rate?",
+    [
+      "uncollateralized overnight call rate"
+    ],
+    "rate",
+    "0.5 percent"
+  ],
+  [
+    "ecb-policy",
+    "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+    "What numeric USD/CHF exchange-rate target did the ECB set?",
+    [
+      "USD/CHF",
+      "exchange-rate target"
+    ],
+    "rate",
+    null
+  ],
+  [
+    "fed",
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm",
+    "When will the FOMC launch its digital currency pilot?",
+    [
+      "digital currency pilot"
+    ],
+    "timing",
+    null
+  ],
+  [
+    "boj",
+    "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250124a.htm",
+    "What level did the bank target for the unsecured overnight interbank rate?",
+    [
+      "unsecured overnight interbank rate"
+    ],
+    "rate",
+    "0.5 percent"
+  ],
+  [
+    "ecb-pilot",
+    "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+    "When was the project scheduled for issuance as legal tender?",
+    [
+      "legal tender",
+      "issuance"
+    ],
+    "timing",
+    null
+  ]
+]
