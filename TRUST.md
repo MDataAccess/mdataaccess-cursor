@@ -7,7 +7,8 @@ This page explains what an agent can verify before paying and what still needs i
 | API operation | Source | What the result means |
 | --- | --- | --- |
 | `GET /read` | Public HTML from the returned source URL | Extracted text from a webpage, with provenance and an integrity check. Source claims are not independently fact-checked. |
-| Company, person, search, lead and decision-maker operations | People Data Labs (upstream data) | Provider-supplied records. Fields can be stale, incomplete, or incorrect. The `/read` trust metadata does not apply to these operations. |
+| Company and person enrichment, company and people search, leads, and decision-makers | People Data Labs (upstream data) | Provider-supplied records. Fields can be stale, incomplete, or incorrect. The `/read` trust metadata does not apply to these operations. |
+| Web search beta (`/search`) | Mojeek search index | Returns URLs and page titles, not webpage text. The retrieval time records when the search ran, not when the pages were published or checked. Results are not independently fact-checked. |
 
 ## Verify a result
 

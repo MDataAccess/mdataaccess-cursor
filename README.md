@@ -21,6 +21,20 @@ curl -i --get "https://api.mdataaccess.com/search" --data-urlencode "q=European 
 
 Use `curl.exe` in Windows PowerShell. The unsigned request returns HTTP `402` with the `PAYMENT-REQUIRED` header; it does not buy results. See the [live OpenAPI schema](https://api.mdataaccess.com/openapi.json) for inputs and the response format, or [find the route on x402scan](https://www.x402scan.com/server/6e305b3a-0cfc-4e2f-aa3b-4ec3bf17b654) if your agent uses AgentCash.
 
+### Authorize one paid search
+
+If you already have an x402 client and a funded Base mainnet USDC wallet, use the same URL and approve a single search with a **$0.009 limit**. No subscription or MDataAccess API key is needed. With AgentCash, run this only after you or your operator has approved spending:
+
+```sh
+npx agentcash@0.17.1 fetch "https://api.mdataaccess.com/search?q=European%20Central%20Bank%20key%20interest%20rates&limit=5" --payment-protocol x402 --payment-network base --max-amount 0.009 --format json
+```
+
+In Windows PowerShell use `npx.cmd`. The amount is a per-request ceiling, not permission to make multiple requests. If the live quote differs from what you expect, stop and review it. Never paste a wallet key or recovery phrase into chat to get started.
+
+- **Success:** look for HTTP `200`, a successful Base settlement receipt, and a JSON `results` list with `url` and `title`. Check that the top URLs match your task before making another call.
+- **Still getting `402`:** a quote without a submitted payment is not a payment failure. Check that your client supports x402 v2 and that its selected buyer wallet has native USDC on Base.
+- **Timeout or unclear outcome after signing:** check settlement before attempting any retry. Do not run this in a loop.
+
 ## MCP endpoint
 
 `https://api.mdataaccess.com/mcp/`
