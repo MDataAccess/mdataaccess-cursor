@@ -63,6 +63,12 @@ curl -i --get "https://api.mdataaccess.com/search" --data-urlencode "q=European 
 
 Use `curl.exe` in Windows PowerShell. The unsigned request returns HTTP `402` with the `PAYMENT-REQUIRED` header; it does not buy results. See the [live OpenAPI schema](https://api.mdataaccess.com/openapi.json) for inputs and the response format, or [find the route on x402scan](https://www.x402scan.com/server/6e305b3a-0cfc-4e2f-aa3b-4ec3bf17b654) if your agent uses AgentCash.
 
+### Found this route through Agent402?
+
+[Agent402 discovery](https://agent402.tools/api/route?q=find+web+sources+with+ranked+URLs+and+titles) can return `GET /search` with the required `q` and optional `limit` inputs. Its search rank is not an execution guarantee. The router may try an unproven seller only after proven matches, and the routed quote can be higher than the seller's direct quote. See the [Agent402 router guide](https://agent402.tools/guides/smart-order-router).
+
+If your agent already has an authorized Base x402 v2 client, use the direct request below. No Agent402 account or router purchase is required. [Preview an unsigned search quote](https://api.mdataaccess.com/search?q=European%20Central%20Bank%20monetary%20policy%20decisions&limit=5) first; stop at the quote unless the operator has approved the purchase. If you only need the content of a URL you already have, use `/read` instead.
+
 ### Authorize one paid search
 
 If you already have an x402 client and a funded Base mainnet USDC wallet, use the same URL and approve a single search with a **$0.009 limit**. No subscription or MDataAccess API key is needed. With AgentCash, run this only after you or your operator has approved spending:
