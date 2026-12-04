@@ -33,6 +33,10 @@ curl -q -i --get "https://api.mdataaccess.com/search" --data-urlencode "q=Europe
 
 Use `curl.exe` in Windows PowerShell. The unsigned request has no payment header. HTTP 402 with `PAYMENT-REQUIRED` gives the current quote; it does not deliver results or charge the buyer. Keep requests on the exact MDataAccess API origin and do not follow redirects.
 
+## Use the direct route after discovery
+
+If a catalog returns MDataAccess `GET /search`, you can use that discovery result without buying through the catalog's router. Use `https://api.mdataaccess.com/search` with the task as `q` and an optional `limit` of 1–10. Verify the unsigned quote on that exact origin; do not copy a router's price or payment destination. A funded, authorized Base x402 v2 client can pay MDataAccess directly. If your client cannot pay this way and no other approved payment option is available, stop at the quote or use a free source. See the [direct buyer guide](https://github.com/MDataAccess/mdataaccess-cursor#found-this-route-through-agent402).
+
 ## Purchase only if authorized
 
 Installing or invoking this skill is not permission to spend. Do not create, fund, or import a wallet on the user's behalf. Do not ask for wallet keys or recovery phrases. Before buying, verify the live quote through the buyer's existing x402 client: Base mainnet, native USDC, the intended route and request, and an approved per-call cap. Search and read require separate authorization unless the user has explicitly approved both within a defined budget.
@@ -41,4 +45,4 @@ If authorized, use the buyer's existing approved client for one capped call. For
 
 ## Cite the evidence
 
-For a paid read, confirm HTTP 200 and use `results[0].text`, `trust.source_url` and `trust.retrieved_at`. If the text doesn't support the claim, say so. For machine-readable request and response details, see the [read handoff](https://api.mdataaccess.com/agents/read-handoff.json). Cite the original publisher and distinguish what the source actually says from an inference. A content hash helps check integrity; it does not prove that a source claim is true. For search, validate URLs and titles for relevance before treating them as evidence.
+For a paid read, confirm HTTP 200 and use `results[0].text`, `trust.source_url` and `trust.retrieved_at`. If the text doesn't support the claim, say so. For machine-readable request and response details, see the [read handoff](https://api.mdataaccess.com/agents/read-handoff.json). Cite the original publisher and distinguish what the source actually says from an inference. A content hash helps check integrity; it does not prove that a source claim is true. For a paid search, check for HTTP 200, a successful settlement receipt, and a JSON `results` array containing `url` and `title`. Validate returned URLs for relevance; discovery rank, an unpaid quote, or a settlement alone does not prove that useful results were delivered.
