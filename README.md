@@ -2,6 +2,16 @@
 
 Connect Cursor to **MDataAccess**, a hosted MCP server for business, people, company, lead, and web intelligence.
 
+## Discover the API directly in AgentCash
+
+If your agent knows our hostname, it can load our routes and published prices straight from our OpenAPI document. This does not rely on AgentCash's catalog search.
+
+```sh
+npx agentcash@0.17.1 discover https://api.mdataaccess.com --format json
+```
+
+On Windows PowerShell, use `npx.cmd` instead of `npx`. This command may install the CLI locally; discovery does not purchase data or need a funded wallet. For a browser view, see [MDataAccess on x402scan](https://www.x402scan.com/server/6e305b3a-0cfc-4e2f-aa3b-4ec3bf17b654). Check the live quote and get spending approval before making any paid request.
+
 ## Install the web research skill
 
 For compatible [Agent Skills](https://agentskills.io/specification) hosts, review [the skill](skills/mdataaccess-web-research/SKILL.md) before adding it to your project. It does not install a wallet, run scripts, or authorize payments.
@@ -117,10 +127,10 @@ Use an [x402-compatible client](https://github.com/x402-foundation/x402) with an
 npx agentcash@0.17.1 check https://api.mdataaccess.com/read --method GET
 ```
 
-Only run the next command if you've authorized one paid call. It selects x402 on Base and caps this request at **$0.002**. If the live quote is higher, stop and review it instead of raising the cap automatically.
+Only run the next command if you've authorized one paid call. It selects x402 on Base and caps this request at **$0.0019**. If the live quote is higher, stop and review it instead of raising the cap automatically.
 
 ```sh
-npx agentcash@0.17.1 fetch "https://api.mdataaccess.com/read?url=https%3A%2F%2Fexample.com%2F" --payment-protocol x402 --payment-network base --max-amount 0.002
+npx agentcash@0.17.1 fetch "https://api.mdataaccess.com/read?url=https%3A%2F%2Fexample.com%2F" --payment-protocol x402 --payment-network base --max-amount 0.0019
 ```
 
 
