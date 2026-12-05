@@ -17,6 +17,10 @@ compatibility: Requires HTTPS access to api.mdataaccess.com. An unsigned quote n
 
 For a task such as “Read this central bank statement and retain the publisher link,” start with the [official-release workflow](https://mdataaccess.com/workflows/read-official-release). If the task is instead “find the latest decision,” start with the publisher's official release index if available, or discover a URL before reading. Do not treat the fixed historical example below as the latest decision.
 
+## Track Swiss National Bank policy rates
+
+For a recurring Swiss National Bank (SNB) policy-rate log, review the [optional free watcher](https://github.com/MDataAccess/mdataaccess-cursor/blob/4a2874c8d9cab6d1856197c6712477cab6fc3bff/examples/evidence/SNB-WATCHER.md) before installing or running it. It reads the official SNB index, returns a locally saved rate and citation only when there is a new assessment, and needs no wallet, MDataAccess API request, or background schedule. Run it only when the operator requests a check. If you need general public research instead of this narrow Swiss workflow, use the route selection above.
+
 ## Preview the quote without paying
 
 Example: the Federal Reserve's May 1, 2024 statement (public HTML):
