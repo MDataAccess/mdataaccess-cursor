@@ -15,7 +15,7 @@ ORIGIN = "https://www.snb.ch"
 LANDING = re.compile(r"/en/publications/communication/press-releases-restricted/(?P<id>pre_20\d{6}(?:_\d+)?)")
 PDF = re.compile(
     r"/public/asset/en/www-snb-ch/publications/communication/press-releases-restricted/"
-    r"(?P<id>pre_20\d{6}(?:_\d+)?)/publications[0-9]_en/(?P=id)\.en\.pdf"
+    r"(?P<id>pre_20\d{6}(?:_\d+)?)/publications[0-9]_en/(?P=id)(?:\.en|_e)\.pdf"
 )
 MAX_PDF = 5 * 1024 * 1024
 MAX_TEXT = 100_000
