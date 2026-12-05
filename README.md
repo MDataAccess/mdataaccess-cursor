@@ -40,6 +40,10 @@ Once the skill is visible, try this first: **Preview a quote to read the May 1, 
 
 Import the [n8n ECB release watcher](examples/n8n-ecb-release-watch.md) to preview an unpaid read quote when a new official press release appears. The template starts inactive and cannot spend from a wallet.
 
+### Track Swiss National Bank (SNB) rate decisions for free
+
+Use the [self-serve SNB policy-rate watcher](https://github.com/MDataAccess/mdataaccess-cursor/blob/4a2874c8d9cab6d1856197c6712477cab6fc3bff/examples/evidence/SNB-WATCHER.md) when your agent needs to maintain a Swiss policy-rate log. Each manual check reads the official SNB index, records a new decision with citations, or reports that nothing changed. It runs locally with Python and needs no wallet or API key. This experimental preview calls the publisher directly, not the MDataAccess API, and does not install a schedule.
+
 ## Preview verifiable source citations
 
 Try the [offline read evidence preview](examples/evidence/README.md) to extract a verbatim citation candidate from a saved read response, with offsets and source provenance. A fictional fixture is included for a wallet-free trial.
