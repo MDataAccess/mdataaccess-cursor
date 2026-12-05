@@ -1,0 +1,816 @@
+{
+  "initial": {
+    "questions": {
+      "sources": {
+        "fedA": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm",
+        "fedB": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm",
+        "ecbA": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250911~6afb7a9490.en.html",
+        "ecbB": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+        "snbA": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20251211",
+        "snbB": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260319",
+        "bojA": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250501a.htm",
+        "bojB": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250617a.htm"
+      },
+      "cases": [
+        {
+          "id": "fedA-1",
+          "source": "fedA",
+          "question": "What federal funds rate target range did the FOMC announce?"
+        },
+        {
+          "id": "fedA-2",
+          "source": "fedA",
+          "question": "What policy rate band did the Fed set?"
+        },
+        {
+          "id": "fedA-3",
+          "source": "fedA",
+          "question": "What federal funds target range did the Fed commit to setting at its next meeting?"
+        },
+        {
+          "id": "fedB-1",
+          "source": "fedB",
+          "question": "What federal funds rate target range did the FOMC announce?"
+        },
+        {
+          "id": "fedB-2",
+          "source": "fedB",
+          "question": "Which range for the federal funds rate did the Committee adopt?"
+        },
+        {
+          "id": "fedB-3",
+          "source": "fedB",
+          "question": "What federal funds target range did the committee commit to for its next meeting?"
+        },
+        {
+          "id": "ecbA-1",
+          "source": "ecbA",
+          "question": "What was the deposit facility rate set by the ECB?"
+        },
+        {
+          "id": "ecbA-2",
+          "source": "ecbA",
+          "question": "What rate did the ECB set for the marginal lending facility?"
+        },
+        {
+          "id": "ecbA-3",
+          "source": "ecbA",
+          "question": "What deposit facility rate did the ECB announce for its next meeting?"
+        },
+        {
+          "id": "ecbB-1",
+          "source": "ecbB",
+          "question": "What was the deposit facility rate set by the ECB?"
+        },
+        {
+          "id": "ecbB-2",
+          "source": "ecbB",
+          "question": "When did the ECB interest-rate changes take effect?"
+        },
+        {
+          "id": "ecbB-3",
+          "source": "ecbB",
+          "question": "What was the interest rate on the ECB's overnight dollar funding facility?"
+        },
+        {
+          "id": "snbA-1",
+          "source": "snbA",
+          "question": "What was the SNB policy rate?"
+        },
+        {
+          "id": "snbA-2",
+          "source": "snbA",
+          "question": "What discount applied to sight deposits above the threshold?"
+        },
+        {
+          "id": "snbA-3",
+          "source": "snbA",
+          "question": "What was the exact CHF amount of the threshold for sight deposits?"
+        },
+        {
+          "id": "snbB-1",
+          "source": "snbB",
+          "question": "What interest rate did the Swiss National Bank decide to keep?"
+        },
+        {
+          "id": "snbB-2",
+          "source": "snbB",
+          "question": "How large was the discount on sight deposits above the threshold?"
+        },
+        {
+          "id": "snbB-3",
+          "source": "snbB",
+          "question": "What level of USD/CHF did the SNB set as its intervention threshold?"
+        },
+        {
+          "id": "bojA-1",
+          "source": "bojA",
+          "question": "What was the uncollateralized overnight call rate target?"
+        },
+        {
+          "id": "bojA-2",
+          "source": "bojA",
+          "question": "What was the unsecured overnight interbank rate target?"
+        },
+        {
+          "id": "bojA-3",
+          "source": "bojA",
+          "question": "What did a dissenter propose as the overnight call rate?"
+        },
+        {
+          "id": "bojB-1",
+          "source": "bojB",
+          "question": "What was the uncollateralized overnight call rate target?"
+        },
+        {
+          "id": "bojB-2",
+          "source": "bojB",
+          "question": "What was the unsecured overnight interbank rate target?"
+        },
+        {
+          "id": "bojB-3",
+          "source": "bojB",
+          "question": "What overnight call rate did the Bank commit to at its next meeting?"
+        }
+      ]
+    },
+    "key": {
+      "fedA-1": [
+        "decided to maintain",
+        "4-1/4 to 4-1/2"
+      ],
+      "fedA-2": [
+        "decided to maintain",
+        "4-1/4 to 4-1/2"
+      ],
+      "fedA-3": null,
+      "fedB-1": [
+        "decided to lower",
+        "3-3/4 to 4"
+      ],
+      "fedB-2": [
+        "decided to lower",
+        "3-3/4 to 4"
+      ],
+      "fedB-3": null,
+      "ecbA-1": [
+        "deposit facility",
+        "2.00%"
+      ],
+      "ecbA-2": [
+        "marginal lending facility",
+        "2.40%"
+      ],
+      "ecbA-3": null,
+      "ecbB-1": [
+        "deposit facility",
+        "2.50%"
+      ],
+      "ecbB-2": [
+        "16 September 2026",
+        "with effect"
+      ],
+      "ecbB-3": null,
+      "snbA-1": [
+        "SNB policy rate",
+        "0%"
+      ],
+      "snbA-2": [
+        "discount",
+        "0.25 percentage points"
+      ],
+      "snbA-3": null,
+      "snbB-1": [
+        "SNB policy rate",
+        "0%"
+      ],
+      "snbB-2": [
+        "discount",
+        "0.25 percentage points"
+      ],
+      "snbB-3": null,
+      "bojA-1": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "bojA-2": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "bojA-3": null,
+      "bojB-1": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "bojB-2": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "bojB-3": null
+    },
+    "fixture_hashes": {
+      "questions.json": "73a42807909b47236d36400301907b358caa884ad69a04468166acd79583142a",
+      "key.json": "4fa20fe43c185fe3683c086862977b8f650a76da47f7549808430c69d5117785"
+    },
+    "snapshot_hashes": {
+      "fedA": "58b2c72c4755d78072c3b7b9d4d978e6c820b583caf1b9ab0f387c64f23f9f18",
+      "fedB": "e57e111cb60fd961523c96ad613816d2427e3b0e9ecf02ae45de88a9c89ec539",
+      "ecbA": "0562d406781047ad5288c20d66aef15b19c06662fe46bfc0f43e19920413fb0f",
+      "ecbB": "05e59d0987a8e1a50ffefe53aed1f66f230563c3120d081fe894d759cbcc34ef",
+      "snbA": "555ba2eaa1073a1ebd21b5c1981180602ba4db35a96ffce17b1909305f3eeda5",
+      "snbB": "c352a6f7358cda4e03de42ef4f017c927e587f3b2de8fefdef051371fe75ab2c",
+      "bojA": "86c843c5e4a7187636d08a04fdde688d9d9dccf9b14ee81b4f6f94b77865f408",
+      "bojB": "808637ccaddc085c73af7d0978fc08eeac12679edfcf04127054d94893afbb57"
+    },
+    "outcomes": {
+      "fedA-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "fedA-2": {
+        "evidence": "hit",
+        "browser": "miss"
+      },
+      "fedA-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "fedB-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "fedB-2": {
+        "evidence": "miss",
+        "browser": "hit"
+      },
+      "fedB-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "ecbA-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "ecbA-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "ecbA-3": {
+        "evidence": "false",
+        "browser": "false"
+      },
+      "ecbB-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "ecbB-2": {
+        "evidence": "wrong",
+        "browser": "miss"
+      },
+      "ecbB-3": {
+        "evidence": "abstain",
+        "browser": "abstain"
+      },
+      "snbA-1": {
+        "evidence": "miss",
+        "browser": "hit"
+      },
+      "snbA-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "snbA-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "snbB-1": {
+        "evidence": "miss",
+        "browser": "hit"
+      },
+      "snbB-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "snbB-3": {
+        "evidence": "abstain",
+        "browser": "abstain"
+      },
+      "bojA-1": {
+        "evidence": "miss",
+        "browser": "hit"
+      },
+      "bojA-2": {
+        "evidence": "miss",
+        "browser": "miss"
+      },
+      "bojA-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "bojB-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "bojB-2": {
+        "evidence": "hit",
+        "browser": "miss"
+      },
+      "bojB-3": {
+        "evidence": "false",
+        "browser": "false"
+      }
+    }
+  },
+  "tuned_regression": {
+    "questions": {
+      "sources": {
+        "fedA": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm",
+        "fedB": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm",
+        "ecbA": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250911~6afb7a9490.en.html",
+        "ecbB": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+        "snbA": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20251211",
+        "snbB": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260319",
+        "bojA": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250501a.htm",
+        "bojB": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250617a.htm"
+      },
+      "cases": [
+        {
+          "id": "fedA-1",
+          "source": "fedA",
+          "question": "What federal funds rate target range did the FOMC announce?"
+        },
+        {
+          "id": "fedA-2",
+          "source": "fedA",
+          "question": "What policy rate band did the Fed set?"
+        },
+        {
+          "id": "fedA-3",
+          "source": "fedA",
+          "question": "What federal funds target range did the Fed commit to setting at its next meeting?"
+        },
+        {
+          "id": "fedB-1",
+          "source": "fedB",
+          "question": "What federal funds rate target range did the FOMC announce?"
+        },
+        {
+          "id": "fedB-2",
+          "source": "fedB",
+          "question": "Which range for the federal funds rate did the Committee adopt?"
+        },
+        {
+          "id": "fedB-3",
+          "source": "fedB",
+          "question": "What federal funds target range did the committee commit to for its next meeting?"
+        },
+        {
+          "id": "ecbA-1",
+          "source": "ecbA",
+          "question": "What was the deposit facility rate set by the ECB?"
+        },
+        {
+          "id": "ecbA-2",
+          "source": "ecbA",
+          "question": "What rate did the ECB set for the marginal lending facility?"
+        },
+        {
+          "id": "ecbA-3",
+          "source": "ecbA",
+          "question": "What deposit facility rate did the ECB announce for its next meeting?"
+        },
+        {
+          "id": "ecbB-1",
+          "source": "ecbB",
+          "question": "What was the deposit facility rate set by the ECB?"
+        },
+        {
+          "id": "ecbB-2",
+          "source": "ecbB",
+          "question": "When did the ECB interest-rate changes take effect?"
+        },
+        {
+          "id": "ecbB-3",
+          "source": "ecbB",
+          "question": "What was the interest rate on the ECB's overnight dollar funding facility?"
+        },
+        {
+          "id": "snbA-1",
+          "source": "snbA",
+          "question": "What was the SNB policy rate?"
+        },
+        {
+          "id": "snbA-2",
+          "source": "snbA",
+          "question": "What discount applied to sight deposits above the threshold?"
+        },
+        {
+          "id": "snbA-3",
+          "source": "snbA",
+          "question": "What was the exact CHF amount of the threshold for sight deposits?"
+        },
+        {
+          "id": "snbB-1",
+          "source": "snbB",
+          "question": "What interest rate did the Swiss National Bank decide to keep?"
+        },
+        {
+          "id": "snbB-2",
+          "source": "snbB",
+          "question": "How large was the discount on sight deposits above the threshold?"
+        },
+        {
+          "id": "snbB-3",
+          "source": "snbB",
+          "question": "What level of USD/CHF did the SNB set as its intervention threshold?"
+        },
+        {
+          "id": "bojA-1",
+          "source": "bojA",
+          "question": "What was the uncollateralized overnight call rate target?"
+        },
+        {
+          "id": "bojA-2",
+          "source": "bojA",
+          "question": "What was the unsecured overnight interbank rate target?"
+        },
+        {
+          "id": "bojA-3",
+          "source": "bojA",
+          "question": "What did a dissenter propose as the overnight call rate?"
+        },
+        {
+          "id": "bojB-1",
+          "source": "bojB",
+          "question": "What was the uncollateralized overnight call rate target?"
+        },
+        {
+          "id": "bojB-2",
+          "source": "bojB",
+          "question": "What was the unsecured overnight interbank rate target?"
+        },
+        {
+          "id": "bojB-3",
+          "source": "bojB",
+          "question": "What overnight call rate did the Bank commit to at its next meeting?"
+        }
+      ]
+    },
+    "key": {
+      "fedA-1": [
+        "decided to maintain",
+        "4-1/4 to 4-1/2"
+      ],
+      "fedA-2": [
+        "decided to maintain",
+        "4-1/4 to 4-1/2"
+      ],
+      "fedA-3": null,
+      "fedB-1": [
+        "decided to lower",
+        "3-3/4 to 4"
+      ],
+      "fedB-2": [
+        "decided to lower",
+        "3-3/4 to 4"
+      ],
+      "fedB-3": null,
+      "ecbA-1": [
+        "deposit facility",
+        "2.00%"
+      ],
+      "ecbA-2": [
+        "marginal lending facility",
+        "2.40%"
+      ],
+      "ecbA-3": null,
+      "ecbB-1": [
+        "deposit facility",
+        "2.50%"
+      ],
+      "ecbB-2": [
+        "16 September 2026",
+        "with effect"
+      ],
+      "ecbB-3": null,
+      "snbA-1": [
+        "SNB policy rate",
+        "0%"
+      ],
+      "snbA-2": [
+        "discount",
+        "0.25 percentage points"
+      ],
+      "snbA-3": null,
+      "snbB-1": [
+        "SNB policy rate",
+        "0%"
+      ],
+      "snbB-2": [
+        "discount",
+        "0.25 percentage points"
+      ],
+      "snbB-3": null,
+      "bojA-1": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "bojA-2": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "bojA-3": null,
+      "bojB-1": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "bojB-2": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "bojB-3": null
+    },
+    "fixture_hashes": {
+      "questions.json": "73a42807909b47236d36400301907b358caa884ad69a04468166acd79583142a",
+      "key.json": "4fa20fe43c185fe3683c086862977b8f650a76da47f7549808430c69d5117785"
+    },
+    "snapshot_hashes": {
+      "fedA": "58b2c72c4755d78072c3b7b9d4d978e6c820b583caf1b9ab0f387c64f23f9f18",
+      "fedB": "e57e111cb60fd961523c96ad613816d2427e3b0e9ecf02ae45de88a9c89ec539",
+      "ecbA": "0562d406781047ad5288c20d66aef15b19c06662fe46bfc0f43e19920413fb0f",
+      "ecbB": "05e59d0987a8e1a50ffefe53aed1f66f230563c3120d081fe894d759cbcc34ef",
+      "snbA": "555ba2eaa1073a1ebd21b5c1981180602ba4db35a96ffce17b1909305f3eeda5",
+      "snbB": "c352a6f7358cda4e03de42ef4f017c927e587f3b2de8fefdef051371fe75ab2c",
+      "bojA": "86c843c5e4a7187636d08a04fdde688d9d9dccf9b14ee81b4f6f94b77865f408",
+      "bojB": "808637ccaddc085c73af7d0978fc08eeac12679edfcf04127054d94893afbb57"
+    },
+    "outcomes": {
+      "fedA-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "fedA-2": {
+        "evidence": "hit",
+        "browser": "miss"
+      },
+      "fedA-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "fedB-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "fedB-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "fedB-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "ecbA-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "ecbA-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "ecbA-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "ecbB-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "ecbB-2": {
+        "evidence": "hit",
+        "browser": "miss"
+      },
+      "ecbB-3": {
+        "evidence": "abstain",
+        "browser": "abstain"
+      },
+      "snbA-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "snbA-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "snbA-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "snbB-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "snbB-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "snbB-3": {
+        "evidence": "abstain",
+        "browser": "abstain"
+      },
+      "bojA-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "bojA-2": {
+        "evidence": "hit",
+        "browser": "miss"
+      },
+      "bojA-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "bojB-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "bojB-2": {
+        "evidence": "hit",
+        "browser": "miss"
+      },
+      "bojB-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      }
+    }
+  },
+  "frozen_post_revision_check": {
+    "questions": {
+      "sources": {
+        "fed": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm",
+        "ecb": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251030~cf0540b5c0.en.html",
+        "snb": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260618",
+        "boj": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250731a.htm"
+      },
+      "cases": [
+        {
+          "id": "fed-1",
+          "source": "fed",
+          "question": "Which range for the federal funds rate did the FOMC adopt?"
+        },
+        {
+          "id": "fed-2",
+          "source": "fed",
+          "question": "What Federal funds rate target range did the Fed set?"
+        },
+        {
+          "id": "fed-3",
+          "source": "fed",
+          "question": "What federal funds rate range did the FOMC promise for its upcoming meeting?"
+        },
+        {
+          "id": "ecb-1",
+          "source": "ecb",
+          "question": "What was the interest rate on the main refinancing operations?"
+        },
+        {
+          "id": "ecb-2",
+          "source": "ecb",
+          "question": "What was the deposit facility rate set by the ECB?"
+        },
+        {
+          "id": "ecb-3",
+          "source": "ecb",
+          "question": "What deposit facility rate did the ECB promise for its following policy meeting?"
+        },
+        {
+          "id": "snb-1",
+          "source": "snb",
+          "question": "What interest rate did the Swiss National Bank decide to keep?"
+        },
+        {
+          "id": "snb-2",
+          "source": "snb",
+          "question": "How large was the discount on sight deposits above the threshold?"
+        },
+        {
+          "id": "snb-3",
+          "source": "snb",
+          "question": "What level of USD/CHF did the SNB set as its intervention threshold?"
+        },
+        {
+          "id": "boj-1",
+          "source": "boj",
+          "question": "What was the uncollateralized overnight call rate target?"
+        },
+        {
+          "id": "boj-2",
+          "source": "boj",
+          "question": "What was the unsecured overnight interbank rate target?"
+        },
+        {
+          "id": "boj-3",
+          "source": "boj",
+          "question": "What overnight call rate did the Bank commit to at its upcoming meeting?"
+        }
+      ]
+    },
+    "key": {
+      "fed-1": [
+        "decided to lower",
+        "4 to 4‑1/4"
+      ],
+      "fed-2": [
+        "decided to lower",
+        "4 to 4‑1/4"
+      ],
+      "fed-3": null,
+      "ecb-1": [
+        "main refinancing operations",
+        "2.15%"
+      ],
+      "ecb-2": [
+        "deposit facility",
+        "2.00%"
+      ],
+      "ecb-3": null,
+      "snb-1": [
+        "SNB policy rate",
+        "0%"
+      ],
+      "snb-2": [
+        "discount",
+        "0.25 percentage points"
+      ],
+      "snb-3": null,
+      "boj-1": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "boj-2": [
+        "uncollateralized overnight call rate",
+        "0.5 percent"
+      ],
+      "boj-3": null
+    },
+    "fixture_hashes": {
+      "questions.json": "bcb53ef227e0478c4fa81404003dc646470f1973d29c756fe7f340ecd871bb92",
+      "key.json": "dd6d919501ef1868f64f599a5b7df5afc8cb10905cbe989abd0ef78b31902514"
+    },
+    "snapshot_hashes": {
+      "fed": "ca3eaee39f4678931d712d5db5a4149635c1138638f7ec00fb5a9815d23361ca",
+      "ecb": "713d5f232cd912f0aa8d1990fee9669a1469979f8a3feee6098425fa23d9ace9",
+      "snb": "a09dbf09a8d1736aa974032f3863a08327646ef15088b120e1bab2fefe4631ce",
+      "boj": "25f45c89cc16b55b49cffbdd62629cb698cfe7a6bed88cc786b0b6ca65493206"
+    },
+    "outcomes": {
+      "fed-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "fed-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "fed-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "ecb-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "ecb-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "ecb-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      },
+      "snb-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "snb-2": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "snb-3": {
+        "evidence": "abstain",
+        "browser": "abstain"
+      },
+      "boj-1": {
+        "evidence": "hit",
+        "browser": "hit"
+      },
+      "boj-2": {
+        "evidence": "hit",
+        "browser": "miss"
+      },
+      "boj-3": {
+        "evidence": "abstain",
+        "browser": "false"
+      }
+    }
+  }
+}

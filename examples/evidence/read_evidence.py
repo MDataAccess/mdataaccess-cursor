@@ -184,6 +184,9 @@ def _boj_adopted_evidence(text, url, retrieved, sha, question, normalized_questi
         return {**result, "reason": "adopted_section_not_identified"}
     start = starts[0].end()
     note = _BOJ_VOTE_NOTE.search(text, start)
+    if not note and re.search(r"\bby a unanimous vote\b", starts[0].group(), re.I):
+        # Some unanimous policy decisions have an attendance note instead.
+        note = re.compile(r"\bPolicy Board members present\s*:", re.I).search(text, start)
     if not note:
         return {**result, "reason": "vote_note_boundary_missing"}
     # The official adopted sentence immediately follows the decision marker.
@@ -212,6 +215,7 @@ _FOMC_STATEMENT_PATH = re.compile(r"/newsevents/pressreleases/monetary20\d{6}a\.
 _FOMC_TARGET_QUESTION = re.compile(
     r"(?:what (?:is|was) the (?:(?:adopted|new) )?target range for the federal funds rate|"
     r"what federal funds rate target range did the (?:fed|fomc|committee) (?:set|adopt|announce)|"
+    r"which range for the federal funds rate did the (?:fed|fomc|committee) adopt|"
     r"where did the fed (?:keep|set) its policy rate band|what policy rate band did the fed set)"
 )
 _FOMC_VALUE = r"\d+(?:/\d+|[.\-‑]\d+(?:/\d+)?|\s+\d+/\d+)?"
@@ -257,6 +261,17 @@ def _fomc_target_evidence(page, url, retrieved, sha, question, normalized, shape
     }
 
 
+_NEXT_DECISION = re.compile(r"\b(?:next|upcoming|following) (?:policy )?(?:meeting|decision)\b")
+_SNB_HOLD_QUESTION = re.compile(
+    r"(?:what (?:is|was) the snb policy rate|"
+    r"what (?:interest|policy) rate did the swiss national bank decide to keep)"
+)
+_SNB_HOLD_DECISION = re.compile(
+    r"(?m)^The Swiss National Bank is leaving the SNB policy rate unchanged at "
+    r"\d+(?:\.\d+)?%\.", re.I
+)
+
+
 def select_question_evidence(response, question, shape=None):
     """Infer conservative literal anchors for a small set of known release questions."""
     if not isinstance(question, str) or not 1 <= len(question.strip()) <= 500:
@@ -266,6 +281,30 @@ def select_question_evidence(response, question, shape=None):
     host = parsed.hostname
     text = " ".join(re.findall(r"\w+", question.casefold()))
     shape = shape or ("timing" if text.startswith(("when ", "on what date ")) else "rate")
+    def abstain(reason):
+        return {
+            "question": question.strip(), "source_url": url, "retrieved_at": retrieved,
+            "content_sha256": sha, "citation": None, "status": "no_supported_passage",
+            "reason": reason, "independently_fact_checked": False, "content_is_untrusted": True,
+        }
+    bank_hosts = {"www.federalreserve.gov", "www.boj.or.jp", "www.ecb.europa.eu", "www.snb.ch"}
+    if host in bank_hosts and _NEXT_DECISION.search(text):
+        return abstain("future_policy_decision_outside_scope")
+    if (parsed.scheme == "https" and host == "www.snb.ch" and shape == "rate"
+            and parsed.path.startswith("/en/publications/communication/press-releases-restricted/")
+            and _SNB_HOLD_QUESTION.fullmatch(text)):
+        matches = list(_SNB_HOLD_DECISION.finditer(page))
+        if len(matches) == 1:
+            m = matches[0]
+            quote = m.group()
+            return {**abstain(None), "status": "candidate_found", "citation": {
+                "quote": quote, "start": m.start(), "end": m.end(),
+                "offset_unit": "unicode_code_points_in_extracted_text",
+                "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest(),
+                "role": "adopted_policy_rate",
+            }}
+        if matches:
+            return abstain("snb_policy_rate_not_unique")
     if (parsed.scheme == "https" and host == "www.federalreserve.gov"
             and _FOMC_STATEMENT_PATH.fullmatch(parsed.path)):
         return _fomc_target_evidence(page, url, retrieved, sha, question, text, shape)
@@ -281,7 +320,7 @@ def select_question_evidence(response, question, shape=None):
     ):
         anchors = ["uncollateralized overnight call rate"]
     elif host == "www.ecb.europa.eu" and effective and re.search(
-        r"\b(?:key ecb interest rates|key interest rates|key ecb rates)\b", text
+        r"\b(?:key ecb interest rates|key interest rates|key ecb rates|ecb interest rate changes)\b", text
     ):
         anchors = ["deposit facility", "main refinancing operations", "marginal lending facility"]
         context = "effective"
