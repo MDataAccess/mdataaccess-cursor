@@ -59,6 +59,23 @@ Use **MDataAccess web search** when an AI agent needs to find URLs for a questio
 
 *Check the current quote before authorizing either call. Both accept x402 v2 with native USDC on Base mainnet. `/search` is currently a direct API route, not an MCP tool. Review search results for relevance and prefer the original publisher for citations.
 
+### Preview any route without a wallet
+
+Choose the exact task below. Each example sends an unsigned request directly to MDataAccess. Expect HTTP `402` plus a `PAYMENT-REQUIRED` header, not data or a receipt. Prices shown are examples verified on December 6, 2026; use the live quote as the source of truth.
+
+| If the agent needs to… | Unsigned example | Checked quote |
+| --- | --- | ---: |
+| Find relevant public URLs, not page text | [Search central-bank sources](https://api.mdataaccess.com/search?q=European%20Central%20Bank%20key%20interest%20rates&limit=5) | $0.009 |
+| Read text and provenance for a URL it already has | [Read an official Fed release](https://api.mdataaccess.com/read?url=https%3A%2F%2Fwww.federalreserve.gov%2Fnewsevents%2Fpressreleases%2Fmonetary20240501a.htm) | $0.0019 |
+| Enrich a known company; give its name or website | [Look up a known company](https://api.mdataaccess.com/company?website=microsoft.com) | $0.12 |
+| Find one company by country or industry; no SQL needed | [Find a Swiss software company](https://api.mdataaccess.com/companies/search?country=Switzerland&industry=software) | $0.12 |
+| Enrich a known person; give an email, LinkedIn URL, or name | [Look up a public executive](https://api.mdataaccess.com/person?name=Satya%20Nadella&company=Microsoft) | $0.32 |
+| Find one person using PDL SQL | [Preview an advanced people search](https://api.mdataaccess.com/people/search?sql=SELECT%20%2A%20FROM%20person%20WHERE%20job_company_name%20%3D%20%27Microsoft%27) | $0.32 |
+| Find one senior person at a known company and function | [Find a finance decision-maker](https://api.mdataaccess.com/decision-makers?company=Microsoft&function=finance) | $0.32 |
+| Find one compact sales lead at a known company and function | [Find a finance lead](https://api.mdataaccess.com/lead?company=Microsoft&function=finance) | $0.32 |
+
+To inspect the headers, copy the example URL and run `curl -q -i "URL"` (`curl.exe -q -i "URL"` on Windows PowerShell). The `-q` option comes first and disables per-user curl configuration. Do not add a payment signature or follow redirects to preview a quote. Check the exact route, amount and recipient in the live challenge; the checked examples offered x402 v2 on Base mainnet with native USDC. A valid quote does not verify result quality, wallet compatibility, or settlement. Do not include private query details in these examples.
+
 ### Check the search quote without a wallet
 
 ```sh
