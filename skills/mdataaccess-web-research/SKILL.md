@@ -15,6 +15,8 @@ compatibility: Requires HTTPS access to api.mdataaccess.com. An unsigned quote n
 
 ## Read a known official release
 
+For a first run, use the [complete `/read` quickstart](https://mdataaccess.com/agents#first-read). It pairs a saved response and a free quote for the same historical source, then shows a separately approved, single capped purchase. Stop after the unsigned quote unless the buyer explicitly authorized payment.
+
 For a task such as “Read this central bank statement and retain the publisher link,” start with the [official-release workflow](https://mdataaccess.com/workflows/read-official-release). If the task is instead “find the latest decision,” start with the publisher's official release index if available, or discover a URL before reading. Do not treat the fixed historical example below as the latest decision.
 
 ## Track Swiss National Bank policy rates
@@ -23,10 +25,10 @@ For a recurring Swiss National Bank (SNB) policy-rate log, review the [optional 
 
 ## Preview the quote without paying
 
-Example: the Federal Reserve's May 1, 2024 statement (public HTML):
+Example: the Federal Reserve's July 30, 2025 statement (public HTML):
 
 ```sh
-curl -q -i --get "https://api.mdataaccess.com/read" --data-urlencode "url=https://www.federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm"
+curl -q -i --get "https://api.mdataaccess.com/read" --data-urlencode "url=https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm"
 ```
 
 Example when the original URL is unknown:
@@ -45,8 +47,8 @@ If a catalog returns MDataAccess `GET /search`, you can use that discovery resul
 
 Installing or invoking this skill is not permission to spend. Do not create, fund, or import a wallet on the user's behalf. Do not ask for wallet keys or recovery phrases. Before buying, verify the live quote through the buyer's existing x402 client: Base mainnet, native USDC, the intended route and request, and an approved per-call cap. Search and read require separate authorization unless the user has explicitly approved both within a defined budget.
 
-If authorized, use the buyer's existing approved client for one capped call. For setup and prerequisites, read [MDataAccess agent quickstart](https://mdataaccess.com/agents). On an ambiguous timeout or settlement, check the receipt before any retry. Do not retry automatically. Do not represent an unsigned quote as a successful purchase.
+If authorized, use the buyer's existing approved client for one capped call. Use the [first-call example](https://mdataaccess.com/agents#first-read) for the exact request and prerequisites. The example cap is not spending permission. On an ambiguous timeout or settlement, check the receipt before any retry. Do not retry automatically. Do not represent an unsigned quote as a successful purchase.
 
 ## Cite the evidence
 
-For a paid read, confirm HTTP 200 and use `results[0].text`, `trust.source_url` and `trust.retrieved_at`. If the text doesn't support the claim, say so. For machine-readable request and response details, see the [read handoff](https://api.mdataaccess.com/agents/read-handoff.json). Cite the original publisher and distinguish what the source actually says from an inference. A content hash helps check integrity; it does not prove that a source claim is true. For a paid search, check for HTTP 200, a successful settlement receipt, and a JSON `results` array containing `url` and `title`. Validate returned URLs for relevance; discovery rank, an unpaid quote, or a settlement alone does not prove that useful results were delivered.
+For a paid read, confirm HTTP 200 and a successful `PAYMENT-RESPONSE` receipt. Then use `results[0].text`, `trust.source_url` and `trust.retrieved_at`. If the text doesn't support the claim, say so. For machine-readable request and response details, see the [read handoff](https://api.mdataaccess.com/agents/read-handoff.json). Cite the original publisher and distinguish what the source actually says from an inference. A content hash helps check integrity; it does not prove that a source claim is true. For a paid search, check for HTTP 200, a successful settlement receipt, and a JSON `results` array containing `url` and `title`. Validate returned URLs for relevance; discovery rank, an unpaid quote, or a settlement alone does not prove that useful results were delivered.
