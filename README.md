@@ -61,7 +61,7 @@ Use **MDataAccess web search** when an AI agent needs to find URLs for a questio
 
 ### Preview any route without a wallet
 
-Choose the exact task below. Each example sends an unsigned request directly to MDataAccess. Expect HTTP `402` plus a `PAYMENT-REQUIRED` header, not data or a receipt. Prices shown are examples verified on December 6, 2026; use the live quote as the source of truth.
+Choose the exact task below. Each example sends an unsigned request directly to MDataAccess. Expect HTTP `402` plus a `PAYMENT-REQUIRED` header, not data or a receipt. Prices shown are examples verified on December 8, 2026; use the live quote as the source of truth.
 
 | If the agent needs to… | Unsigned example | Checked quote |
 | --- | --- | ---: |
