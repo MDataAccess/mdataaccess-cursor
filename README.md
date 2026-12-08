@@ -55,7 +55,7 @@ Use **MDataAccess web search** when an AI agent needs to find URLs for a questio
 | Agent task | Endpoint | What comes back | Price per call* |
 | --- | --- | --- | --- |
 | Find the official release for an ECB rate decision, or discover public sources for a research question | [GET /search](https://api.mdataaccess.com/docs) (beta, direct API) | Ranked public URLs and page titles, not full text or fact-checked answers | $0.009 |
-| Read a known public URL and keep a source trail | [GET /read](https://api.mdataaccess.com/docs) | Readable page text with source URL and retrieval time | $0.0019 |
+| Read a known public URL and keep a source trail | [GET /read](https://api.mdataaccess.com/docs) | Readable page text with source URL and retrieval time | $0.0027 |
 
 *Check the current quote before authorizing either call. Both accept x402 v2 with native USDC on Base mainnet. `/search` is currently a direct API route, not an MCP tool. Review search results for relevance and prefer the original publisher for citations.
 
@@ -66,7 +66,7 @@ Choose the exact task below. Each example sends an unsigned request directly to 
 | If the agent needs to… | Unsigned example | Checked quote |
 | --- | --- | ---: |
 | Find relevant public URLs, not page text | [Search central-bank sources](https://api.mdataaccess.com/search?q=European%20Central%20Bank%20key%20interest%20rates&limit=5) | $0.009 |
-| Read text and provenance for a URL it already has | [Read an official Fed release](https://api.mdataaccess.com/read?url=https%3A%2F%2Fwww.federalreserve.gov%2Fnewsevents%2Fpressreleases%2Fmonetary20240501a.htm) | $0.0019 |
+| Read text and provenance for a URL it already has | [Read an official Fed release](https://api.mdataaccess.com/read?url=https%3A%2F%2Fwww.federalreserve.gov%2Fnewsevents%2Fpressreleases%2Fmonetary20240501a.htm) | $0.0027 |
 | Enrich a known company; give its name or website | [Look up a known company](https://api.mdataaccess.com/company?website=microsoft.com) | $0.12 |
 | Find one company by country or industry; no SQL needed | [Find a Swiss software company](https://api.mdataaccess.com/companies/search?country=Switzerland&industry=software) | $0.12 |
 | Enrich a known person; give an email, LinkedIn URL, or name | [Look up a public executive](https://api.mdataaccess.com/person?name=Satya%20Nadella&company=Microsoft) | $0.32 |
@@ -142,7 +142,7 @@ Run this in a terminal (`curl.exe` instead of `curl` in Windows PowerShell):
 curl -i --get "https://api.mdataaccess.com/read" --data-urlencode "url=https://example.com/"
 ```
 
-An HTTP `402 Payment Required` with a `PAYMENT-REQUIRED` header means the endpoint is reachable. This request has no wallet or payment signature and does not buy any data. The x402 v2 header describes the current terms. `/read` uses native USDC on Base mainnet (`eip155:8453`). Check the amount in the live header; for example, `1900` USDC base units means $0.0019.
+An HTTP `402 Payment Required` with a `PAYMENT-REQUIRED` header means the endpoint is reachable. This request has no wallet or payment signature and does not buy any data. The x402 v2 header describes the current terms. `/read` uses native USDC on Base mainnet (`eip155:8453`). Check the amount in the live header; for example, `2700` USDC base units means $0.0027.
 
 ### 2. Authorize one request in your x402 client
 
@@ -154,10 +154,10 @@ Use an [x402-compatible client](https://github.com/x402-foundation/x402) with an
 npx agentcash@0.17.1 check https://api.mdataaccess.com/read --method GET
 ```
 
-Only run the next command if you've authorized one paid call. It selects x402 on Base and caps this request at **$0.0019**. If the live quote is higher, stop and review it instead of raising the cap automatically.
+Only run the next command if you've authorized one paid call. It selects x402 on Base and caps this request at **$0.0027**. If the live quote is higher, stop and review it instead of raising the cap automatically.
 
 ```sh
-npx agentcash@0.17.1 fetch "https://api.mdataaccess.com/read?url=https%3A%2F%2Fexample.com%2F" --payment-protocol x402 --payment-network base --max-amount 0.0019
+npx agentcash@0.17.1 fetch "https://api.mdataaccess.com/read?url=https%3A%2F%2Fexample.com%2F" --payment-protocol x402 --payment-network base --max-amount 0.0027
 ```
 
 
@@ -175,6 +175,8 @@ A successful paid request should return HTTP `200`, a `PAYMENT-RESPONSE` settlem
 API reference: [OpenAPI schema](https://api.mdataaccess.com/openapi.json).
 
 ## Run a recurring workflow
+
+Previously approved caps do not change with pricing. A workflow configured with a lower cap should stop before payment; review the live quote before authorizing a new purchase.
 
 [CashClaw pilot](examples/cashclaw-read-preview.md): add an opt-in, unpaid `/read` quote tool to a pinned CashClaw checkout. Payment stays a separate operator decision.
 
