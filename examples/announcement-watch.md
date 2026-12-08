@@ -22,6 +22,8 @@ python examples/announcement_watch.py --state apple-watch.sqlite3 --buy-new
 
 Each invocation with `--buy-new` grants permission for the script to attempt one eligible read. It checks the exact live offer without paying first, accepts only the standard $0.0019 or $0.002 Base USDC quotes and rejects other terms, and passes a **$0.002 per-call cap** to AgentCash. The same database allows **at most one attempt per UTC day**. Use a single database, not a fresh file per run. Preview mode stays free. Do not schedule paid runs unless you specifically want recurring purchases.
 
+The optional paid mode retains its original $0.002 limit. When the live quote is higher, it stops before payment. The free preview still works. For a separately approved one-off purchase, use the [current `/read` quickstart](https://mdataaccess.com/agents#first-read).
+
 The script reserves the URL before handing it to the wallet. If a run is interrupted, times out, or reports an uncertain payment, it won’t retry the article and pauses future paid attempts. Check the wallet and receipt before deciding manually how to resume; don’t delete the database and blindly rerun.
 
 ## Turn the output into an agent brief
