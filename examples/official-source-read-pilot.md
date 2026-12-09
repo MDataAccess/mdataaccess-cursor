@@ -18,10 +18,10 @@ Use `curl.exe` on Windows PowerShell. Expect HTTP `402` with a `PAYMENT-REQUIRED
 
 ## 2. Buy one read only if approved
 
-Use an x402-compatible client with an authorized native USDC wallet on Base mainnet (`eip155:8453`). Check that the live offer matches the intended URL, network and budget. The published price at the time of this pilot is **$0.0019**; the cap below is **$0.002**. Stop if the quote is unexpected. With an already configured AgentCash wallet:
+Use an x402-compatible client with an authorized native USDC wallet on Base mainnet (`eip155:8453`). Check that the live offer matches the intended URL, network and budget. Use the live unsigned quote as the source of truth. At the time of this update, the quote is **$0.0027** and the example cap below is **$0.0027** for one newly approved read. If you have a previous **$0.002** cap, leave it in place and stop; this example does not increase any existing limit or authorize a purchase. Stop if the quote is unexpected or exceeds your approved cap. With an already configured AgentCash wallet:
 
 ```sh
-npx agentcash@0.17.1 fetch "https://api.mdataaccess.com/read?url=https%3A%2F%2Fwww.ecb.europa.eu%2Fpress%2Fpr%2Fdate%2F2026%2Fhtml%2Fecb.mp261029%7E9a493adf17.en.html" --payment-protocol x402 --payment-network base --max-amount 0.002 --format json
+npx agentcash@0.17.1 fetch "https://api.mdataaccess.com/read?url=https%3A%2F%2Fwww.ecb.europa.eu%2Fpress%2Fpr%2Fdate%2F2026%2Fhtml%2Fecb.mp261029%7E9a493adf17.en.html" --payment-protocol x402 --payment-network base --max-amount 0.0027 --format json
 ```
 
 Use `npx.cmd` in Windows PowerShell. One approval covers one article. Never paste a wallet key into chat. If you get a timeout or an unclear outcome after signing, check settlement before retrying.
