@@ -47,7 +47,7 @@ If a catalog returns MDataAccess `GET /search`, you can use that discovery resul
 
 Installing or invoking this skill is not permission to spend. Do not create, fund, or import a wallet on the user's behalf. Do not ask for wallet keys or recovery phrases. Before buying, verify the live quote through the buyer's existing x402 client: Base mainnet, native USDC, the intended route and request, and an approved per-call cap. Search and read require separate authorization unless the user has explicitly approved both within a defined budget.
 
-If authorized, use the buyer's existing approved client for one capped call. Use the [first-call example](https://mdataaccess.com/agents#first-read) for the exact request and prerequisites. The example cap is not spending permission. On an ambiguous timeout or settlement, check the receipt before any retry. Do not retry automatically. Do not represent an unsigned quote as a successful purchase.
+If authorized, use the buyer's existing approved client for one capped call. Use the example for the route you selected: [read a known URL](https://mdataaccess.com/agents#first-read) or [run one web search](https://github.com/MDataAccess/mdataaccess-cursor#authorize-one-paid-search). Keep the original task and the buyer’s approved limit; do not copy the other route’s request or cap. The example cap is not spending permission. On an ambiguous timeout or settlement, check the receipt before any retry. Do not retry automatically. Do not represent an unsigned quote as a successful purchase.
 
 ## Cite the evidence
 
